@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"      
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Cadastro Membros</ui:define> 
+        <ui:define name="conteudo">
+            <h:form id="formCadastroMembro" enctype="multipart/form-data">
+                <p:growl id="growl" showDetail="true" />
+
+                <p:panel header="Cadastro de Membro" style="max-width: 950px; margin-top: 30px; margin-left: 170px;">
+                    <p:fieldset legend="Dados Pessoais" style="padding: 20px;">
+                        <div class="membro">
+
+                            <p:outputLabel for="nome" value="Nome:" />
+                            <p:inputText id="nome" value="#{managerMembro.membro.nome}" required="true"  />
+
+                            <p:outputLabel for="cpf" value="CPF:" />
+                            <p:inputMask id="cpf" value="#{managerMembro.membro.cpf}" mask="999.999.999-99"  />
+
+                            <p:outputLabel for="telefone" value="Telefone:" />
+                            <p:inputMask id="telefone" value="#{managerMembro.membro.telefone}" mask="99.9 9999-9999"  />
+
+                            <p:outputLabel for="dataNasc" value="Data de Nascimento:" />
+                            <p:datePicker id="dataNasc" value="#{managerMembro.membro.datanascimento}" pattern="dd/MM/yyyy"  showIcon="true"    monthNavigator="true"   yearNavigator="true"  yearRange="1940:2030"  required="true" />
+
+                            <p:outputLabel for="estadoCivil" value="Estado Civil:" />
+                            <p:selectOneMenu id="estadoCivil" value="#{managerMembro.membro.estadocivil}">
+                                <f:selectItem itemLabel="Selecione" itemValue="" noSelectionOption="true" />
+                                <f:selectItems value="#{managerMembro.estadosCivis}" />
+                            </p:selectOneMenu>
+
+                            <p:outputLabel for="cargo" value="Cargo:" />
+                            <p:selectOneMenu id="cargo" value="#{managerMembro.membro.cargo}">
+                                <f:selectItem itemLabel="Selecione" itemValue="" noSelectionOption="true"  />
+                                <f:selectItem itemLabel="Membro" itemValue="Membro" />
+                                <f:selectItem itemLabel="Auxiliar" itemValue="Auxiliar" />
+                                <f:selectItem itemLabel="Diácono" itemValue="Diácono" />
+                                <f:selectItem itemLabel="Professor" itemValue="Professor" />
+                                <f:selectItem itemLabel="Presbítero" itemValue="Presbítero" />
+                                <f:selectItem itemLabel="Pastor" itemValue="Pastor" />
+                                <f:selectItem itemLabel="Evangelista" itemValue="Evangelista" />
+                                <f:selectItem itemLabel="Missionário" itemValue="Missionário" />
+                                <f:selectItem itemLabel="Tesoureiro" itemValue="Tesoureiro" />
+                                <f:selectItem itemLabel="Secretário(a)" itemValue="Secretário(a)" />
+                                <f:selectItem itemLabel="Porteiro" itemValue="Porteiro" />
+                            </p:selectOneMenu>
+
+                            <p:outputLabel for="pai" value="Nome do Pai:" />
+                            <p:inputText id="pai" value="#{managerMembro.membro.nomepai}" required="true" />
+
+                            <p:outputLabel for="mae" value="Nome da Mãe:" />
+                            <p:inputText id="mae" value="#{managerMembro.membro.nomemae}" required="true"  />
+
+                             <p:outputLabel for="igreja" value="Igreja:" />
+                            <p:selectOneMenu id="igreja" value="#{dashBoradManagerCongregacao
+                                                                  .congregacaoSelecionada}" converter="congregacaoConverter" required="true">
+                                <f:selectItem itemLabel="Selecione" itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{dashBoradManagerCongregacao.congregacoes}" var="c"
+                                               itemLabel="#{c.nome}" itemValue="#{c}" />
+                            </p:selectOneMenu>
+                        </div>
+
+                        <div style="display: flex; margin-left: 180px; margin-top: -30px;" >
+                            <div class="batismo" >
+                                <h5 >Batismo em Águas</h5>
+
+                                <p:selectOneRadio id="line" value="#{managerMembro.membro.batismo}" layout="lineDirection" required="true">
+                                    <f:selectItem itemLabel="Sim" itemValue="Sim"/>
+                                    <f:selectItem itemLabel="Não" itemValue="Não"/>            
+                                </p:selectOneRadio>                            
+
+                            </div>
+
+                            <div  style="margin-left: 5px" class="batismo com Espirito santo" >
+                                <h5 >Batismo no Espirito Santo</h5>
+
+                                <p:selectOneRadio id="linha" value="#{managerMembro.membro.batismoespiritosanto}" layout="lineDirection" required="true">
+                                    <f:selectItem itemLabel="Sim" itemValue="Sim"/>
+                                    <f:selectItem itemLabel="Não" itemValue="Não"/>            
+                                </p:selectOneRadio>
+                            </div>
+
+                        </div>
+
+                        <div style="margin-left: 10px; margin-top: -120px;">
+
+                           
+                        </div>
+
+                        <div style="margin-left: 530px; margin-top: -30px; width: 300px">
+
+                            
+                        </div>
+
+                    </p:fieldset>
+                    <p:fieldset legend="Endereço">
+                        <p:panelGrid columns="4" layout="grid" styleClass="form-grid"
+                                     columnClasses="col-label,col-input,col-label,col-input">
+
+                            <p:outputLabel for="cep" value="CEP:" />
+                            <p:inputMask id="cep"
+                                         value="#{managerMembro.membro.endereco.cep}"
+                                         mask="99.999-999">
+                                <p:ajax event="blur"
+                                        listener="#{managerMembro.buscarEnderecoPorCep}"
+                                        update="logradouro bairro cidade estado growl" />
+                            </p:inputMask>
+
+                            <p:outputLabel for="logradouro" value="Logradouro:" />
+                            <p:inputText id="logradouro" value="#{managerMembro.endereco.logradou}" required="true" />
+
+                            <p:outputLabel for="numero" value="Número:" />
+                            <p:inputText id="numero" value="#{managerMembro.endereco.numerocasa}" required="true" />
+
+                            <p:outputLabel for="nacionalidade" value="Nacionalidade:" />
+                            <p:inputText id="nacionalidade" value="#{managerMembro.membro.nacionalidade}" required="true" />
+
+                            <p:outputLabel for="naturalidade" value="Naturalidade:" />
+                            <p:inputText id="naturalidade" value="#{managerMembro.membro.naturalidade}" required="true" />
+
+                            <p:outputLabel for="bairro" value="Bairro:" />
+                            <p:inputText id="bairro" value="#{managerMembro.endereco.bairro}" required="true" />
+
+                            <p:outputLabel for="cidade" value="Cidade:" />
+                            <p:inputText id="cidade" value="#{managerMembro.endereco.cidade}" required="true" />
+
+                            <p:outputLabel for="estado" value="Estado:" />
+                            <p:selectOneMenu id="estado" value="#{managerMembro.endereco.estado}">
+                                <f:selectItem itemLabel="Selecione o Estado" itemValue="" />
+                                <f:selectItems value="#{dashBoradManagerCongregacao.estados}" />
+                            </p:selectOneMenu>
+                        </p:panelGrid>
+                    </p:fieldset>
+
+                    <!-- Upload de Foto -->
+                  <div class="col-12 md:col-6">
+                        <p:outputLabel value="Imagem do membro"/>
+
+                        <p:fileUpload id="upload"
+                                      mode="advanced"
+                                      auto="true"
+                                      listener="#{managerMembro.uploadImagem}"
+                                      update=":formCadastroMembro:preview :formCadastroMembro:growl"
+                                      label="Selecionar imagem"
+                                      accept="image/*" />
+
+                        <p:outputPanel id="preview" style="margin-top:10px">
+
+                            <h:graphicImage value="#{managerMembro.previewBase64}"
+                                            rendered="#{not empty managerMembro.previewBase64}"
+                                            style="width:120px;height:120px;border-radius:12px;object-fit:cover;border:1px solid #eee" />
+
+                            <h:outputText value="Sem imagem"
+                                          rendered="#{empty managerMembro.previewBase64}"
+                                          style="opacity:.7" />
+                        </p:outputPanel>
+
+
+                    </div>
+
+
+                    <div style="margin-top: 50px;">
+                        <p:commandButton value="Salvar"
+                                         action="#{managerMembro.salvarMembrocomEndereco()}"
+                                         process="@form"
+                                         update="@form"
+                                         icon="pi pi-check" rendered="#{managerMembro.mostrarBotaoSalvar}" />
+
+                        <p:commandButton value="Alterar Dados"
+                                         action="#{managerMembro.alterarDados()}"
+                                         icon="pi pi-pencil"
+                                         process="@form"
+                                         update="@form"
+                                         rendered="#{managerMembro.mostrarBotaoAlterarStatus}" />
+                    </div>
+                </p:panel>
+            </h:form>
+        </ui:define> 
+    </ui:composition>
+</html>

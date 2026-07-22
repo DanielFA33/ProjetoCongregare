@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+
+    <f:metadata>
+        <f:viewAction action="#{managerUsuario.carregarDados}" />
+    </f:metadata>
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Cadastro de Usuário</ui:define>
+        <ui:define name="conteudo">
+
+
+
+            <h:form id="formUsuario">
+                <p:growl id="growl" showDetail="true" />
+                <p:messages id="msgs" closable="true" />
+                <p:panel header="Cadastro de Usuário" style="max-width: 600px; margin: auto; margin-top: 50px;">
+
+                    <p:panelGrid columns="2" columnClasses="label,value" styleClass="grid">
+                        <p:outputLabel for="usuario" value="Nome de Usuário:" />
+                        <p:inputText id="usuario" value="#{managerUsuario.usuario.nomeusuario}" 
+                                     required="true" disabled="#{managerUsuario.modoEdicao}" />
+
+
+                        <p:outputLabel for="nome" value="Nome Completo:" />
+                        <p:inputText id="nome" value="#{managerUsuario.usuario.nome}" required="true" />
+
+                        <p:outputLabel for="email" value="E-mail:" />
+                        <p:inputText id="email" value="#{managerUsuario.usuario.email}" required="true" />
+
+                        <p:outputLabel for="senha" value="Senha:" />
+                        <p:password id="senha" value="#{managerUsuario.usuario.senha}" toggleMask="true" required="true" />
+
+                        <p:outputLabel for="permissao" value="Permissões:" />
+                        <p:selectCheckboxMenu id="permissao" value="#{managerUsuario.permissoesSelecionadas}" label="Selecione"
+                                              multiple="true" style="width: 200px;">
+                            <f:selectItems value="#{managerUsuario.permissoesDisponiveis}" var="p"
+                                           itemLabel="#{p.nome}" itemValue="#{p}" />
+                        </p:selectCheckboxMenu>
+                    </p:panelGrid>
+
+                    <p:separator />
+
+                    <p:commandButton value="Salvar" icon="pi pi-save"
+                                     action="#{managerUsuario.salvarusuario1()}"
+                                     process="@form" update="@form tabelaUsuarios"
+                                     disabled="#{managerUsuario.modoEdicao}" style="margin-top: 20px;" />
+
+                    <p:commandButton value="Salvar Atualização" icon="pi pi-check"
+                                     action="#{managerUsuario.atualizarUsuario()}"
+                                     process="@form" update="@form tabelaUsuarios"
+                                     disabled="#{!managerUsuario.modoEdicao}" style="margin-top: 20px; margin-left: 10px;" />
+                </p:panel>
+
+
+                <!-- Pesquisa -->
+                <p:panel header="Pesquisar Usuários" style="max-width: 800px; margin: auto; margin-top: 30px;">
+                    <!-- DataTable -->
+                    <p:dataTable id="tabelaUsuarios" value="#{managerUsuario.usuariosFiltrados}" var="u"
+                                 style="width:100%;" paginator="true" rows="10" emptyMessage="Nenhum usuário encontrado." reflow="true">
+                        <p:column headerText="Usuário">
+                            <h:outputText value="#{u.nomeusuario}" />
+                        </p:column>
+                        <p:column headerText="Nome Completo">
+                            <h:outputText value="#{u.nome}" />
+                        </p:column>
+                        <p:column headerText="E-mail">
+                            <h:outputText value="#{u.email}" />
+                        </p:column>
+                        <p:column headerText="Senha">
+                            <h:outputText value="#{u.senha}" />
+                        </p:column>
+                        <p:column headerText="Permissões">
+                            <h:outputText value="#{managerUsuario.listarPermissoes(u)}" />
+                        </p:column>
+
+                        <p:column headerText="Ações">
+                            <p:commandButton icon="pi pi-pencil" title="Editar"
+                                             actionListener="#{managerUsuario.carregarUsuario(u)}"
+                                             update="formUsuario"
+                                             process="@this"
+                                             immediate="true"
+                                             oncomplete="window.scrollTo({ top: 0, behavior: 'smooth' });"
+                                             styleClass="ui-button-warning ui-button-sm" />
+
+
+
+                            <p:commandButton icon="pi pi-trash" title="Excluir"
+                                             action="#{managerUsuario.excluirUsuario(u)}"
+                                             process="@this"
+                                             update="@form tabelaUsuarios msgs"
+                                             styleClass="ui-button-danger ui-button-sm"
+                                             onclick="return confirm('Deseja realmente excluir este usuário?');"/>
+
+                        </p:column>
+                    </p:dataTable>
+                </p:panel>
+            </h:form>      
+        </ui:define>
+    </ui:composition>
+</html>

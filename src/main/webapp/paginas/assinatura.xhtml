@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Assinatura</ui:define>
+
+        <ui:define name="conteudo">
+            <h:form id="formAssinatura">
+                <p:growl id="growl" showDetail="true" />
+
+                <div style="max-width: 700px; margin: 40px auto;">
+                    <p:panel header="Minha Assinatura">
+
+                        <p:panelGrid columns="2" style="width:100%" columnClasses="col1,col2">
+
+                            <h:outputText value="Igreja:" />
+                            <h:outputText value="#{controleLogin.nomeIgreja}" />
+
+                            <h:outputText value="Status da Assinatura:" />
+                            <h:outputText value="#{assinaturaManager.statusAssinaturaTexto}" 
+                                          style="font-weight:bold;" />
+
+                            <h:outputText value="Acesso ao sistema:" />
+                            <h:outputText value="#{controleLogin.assinaturaAtiva ? 'Liberado' : 'Bloqueado'}"
+                                          style="font-weight:bold;" />
+
+                            <h:outputText value="Valor do Plano:" />
+                            <h:outputText value="#{assinaturaManager.valorPlanoFormatado}" />
+
+                            <h:outputText value="Periodicidade:" />
+                            <h:outputText value="#{assinaturaManager.periodicidadePlano}" />
+
+                            <h:outputText value="Forma de Pagamento:" />
+                            <h:outputText value="#{assinaturaManager.formaPagamentoTexto}" />
+
+                        </p:panelGrid>
+
+                        <p:separator />
+
+                        <div style="margin-top:20px;">
+                            <p:commandButton value="Cancelar Assinatura"
+                                             icon="pi pi-times"
+                                             update="@form :growl"
+                                             styleClass="ui-button-danger"
+                                             onclick="PF('confirmCancelDialog').show(); return false;" />
+                            <p:spacer width="10" />
+
+                           
+                            
+                            <p:commandButton value="Visualizar comprovante" 
+                 icon="pi pi-credit-card" 
+                 action="#{assinaturaManager.abrirPortalStripe}" 
+                 ajax="false" 
+                 onclick="this.form.target='_blank'"
+                 styleClass="ui-button-secondary" />
+
+                            
+                            <p:spacer width="10" />
+
+
+
+
+                            <p:commandButton value="Reativar Assinatura"
+                                             icon="pi pi-refresh"
+                                             action="#{assinaturaManager.reativarAssinatura}"
+                                             update="@form :formMenu"
+                                             rendered="#{assinaturaManager.podeReativar}"
+                                             styleClass="ui-button-success" />
+                            <p:spacer width="10" />
+
+                            <p:commandButton value="Assinar Novamente"
+                                             icon="pi pi-credit-card"
+                                             onclick="window.location.href = '#{request.contextPath}/paginas/planos.xhtml'"
+                                             type="button"
+                                             rendered="#{assinaturaManager.precisaNovaAssinatura}"
+                                             styleClass="ui-button-warning" />
+                        </div>
+
+                    </p:panel>
+                </div>
+
+                <p:confirmDialog 
+                    header="Confirmar Cancelamento"
+                    message="Tem certeza que deseja cancelar a assinatura?"   
+                    widgetVar="confirmCancelDialog">
+
+                    <p:commandButton value="Sim" 
+                                     icon="pi pi-check"
+                                     action="#{assinaturaManager.cancelarAssinatura}"
+                                     update="@form"
+                                     oncomplete="PF('confirmCancelDialog').hide()" />
+
+                    <p:commandButton value="Não" 
+                                     icon="pi pi-times"
+                                     onclick="PF('confirmCancelDialog').hide()"
+                                     type="button" />
+                </p:confirmDialog>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

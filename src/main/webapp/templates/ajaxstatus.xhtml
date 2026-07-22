@@ -1,0 +1,15 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:p="primefaces">
+    <p:ajaxStatus style="width: 64px; height: 64px; position: fixed; right: 5px; bottom: 5px">
+        
+        <f:facet name="start">
+            <p:graphicImage class="pi pi-spinner" style="font-size: 4em"/>
+        </f:facet>
+        
+         <f:facet name="complete">
+             <h:outputText value=""/>
+        </f:facet>
+    </p:ajaxStatus>
+</html>

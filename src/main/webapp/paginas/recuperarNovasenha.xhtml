@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+       xmlns:f="http://xmlns.jcp.org/jsf/core">
+          
+
+
+<h:head>
+    <title>Recuperar Senha</title>
+</h:head>
+
+
+
+    <h:body>
+<h:form>
+
+    <p:card style="width:600px;margin:50px auto;">
+        <div style="text-align: center">
+        <h2>Nova Senha</h2>
+</div>
+        <p:messages />
+        <h:inputHidden value="#{novaSenhaManager.token}" />
+        <p:panelGrid columns="2">
+            
+            
+        <p:outputLabel value="Nova Senha" />
+        <p:password value="#{novaSenhaManager.senha}" label="Senha"  required="true"/>
+
+        <p:outputLabel value="Confirmar Senha" />
+        <p:password value="#{novaSenhaManager.confirmacao}" label="Confirmar Senha" required="true"/>
+</p:panelGrid>
+        <br/>
+        <div style="text-align: center">
+        <p:commandButton value="Salvar"
+                 action="#{novaSenhaManager.salvar}"
+                 process="@form"
+                 update="@form">
+    <f:param name="token" value="#{novaSenhaManager.token}" />
+</p:commandButton>
+
+        </div>
+    </p:card>
+
+</h:form>
+    </h:body>
+       </html> 

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+    <title>Planos - Congregare</title>
+
+    <!-- Stripe Pricing Table -->
+   
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f6f7f9;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+    </style>
+    <link rel="shortcut icon" type="image/x-icon" href="#{request.contextPath}/imagens/favicon_1.ico" />
+</h:head>
+
+<h:body>
+
+    <div class="container">
+        <h1>Escolha seu plano</h1>
+        <p class="subtitle">
+            Assine o Congregare e libere o cadastro da sua igreja
+        </p>
+
+<!--        <script async src="https://js.stripe.com/v3/pricing-table.js"></script>
+<stripe-pricing-table pricing-table-id="prctbl_1TKlsyBlIBu0W3J6TDPebq8K"
+publishable-key="pk_live_51RKKCRBlIBu0W3J6xn9xHspRO0iPuiwnTavR4JGtMHukrfB6lMxpPzZ4TP2waT3ttbByoq1rZNpmnKN9Fu8vJ8Qt00jlw0UcEg">
+</stripe-pricing-table>-->
+        <!-- STRIPE PRICING TABLE -->
+        <script async="async" src="https://js.stripe.com/v3/pricing-table.js"></script>
+
+      
+<stripe-pricing-table pricing-table-id= "prctbl_1TNfc3BlIBu0W3J6mIG5j8oW"
+publishable-key="pk_live_51RKKCRBlIBu0W3J6xn9xHspRO0iPuiwnTavR4JGtMHukrfB6lMxpPzZ4TP2waT3ttbByoq1rZNpmnKN9Fu8vJ8Qt00jlw0UcEg">
+</stripe-pricing-table>
+    </div>
+
+</h:body>
+</html>

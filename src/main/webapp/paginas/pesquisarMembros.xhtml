@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/templates/template.xhtml">
+
+    <ui:define name="titulo">Pesquisar Membros</ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="formPagamentos">
+            <p:growl id="growl" showDetail="true" />
+
+            <p:panel header="Pesquisar Membros" styleClass="card-principal">
+
+                <!-- ÁREA DE BUSCA RESPONSIVA -->
+                <div class="ui-fluid">
+                    <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank">
+                        <h:panelGroup>
+                            <p:outputLabel for="busca" value="Digite o nome ou CPF do membro:" style="font-weight:bold; display:block; margin-bottom:5px;" />
+                            <p:inputText id="busca" value="#{managerMembro.termoBusca}" 
+                                         placeholder="Nome ou CPF" 
+                                         oninput="formatarCpfOpcional(this)" required="true" />
+                        </h:panelGroup>
+                    </p:panelGrid>
+
+                    <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-6, ui-grid-col-6">
+                        <p:commandButton value="Pesquisar" icon="pi pi-search" 
+                                         styleClass="rounded-button ui-button-success" 
+                                         update="tabelaMembros growl" action="#{managerMembro.pesquisarmembro()}" />
+
+                        <p:commandButton value="Membros Excluídos" icon="pi pi-user-minus" 
+                                         styleClass="rounded-button ui-button-warning ui-button-outlined" 
+                                         update="tabelaMembros growl" action="#{managerMembro.pesquisarMembrosInativos}" />
+                    </p:panelGrid>
+                </div>
+
+                <!-- TABELA DE MEMBROS -->
+                <p:dataTable id="tabelaMembros" value="#{managerMembro.membros}" var="mb" 
+                             style="margin-top: 20px" paginator="true" rows="10" 
+                             paginatorPosition="bottom" reflow="true"
+                             emptyMessage="Nenhum membro encontrado.">
+
+                    <p:column headerText="Matrícula" style="width: 80px">
+                        <h:outputText value="#{mb.id}" />
+                    </p:column>
+
+                    <p:column headerText="Nome">
+                        <h:outputText value="#{mb.nome}" style="font-weight:bold" />
+                    </p:column>
+
+                    <p:column headerText="CPF">
+                        <h:outputText value="#{mb.cpf}" />
+                    </p:column>
+
+                    <p:column headerText="Função">
+                        <h:outputText value="#{mb.cargo}" />
+                    </p:column>
+
+                    <p:column headerText="Batismo">
+                        <h:outputText value="#{mb.batismo}" />
+                    </p:column>
+
+                    <p:column headerText="Ações" style="text-align: center;">
+                        <!-- Container para botões ficarem bem dispostos no mobile -->
+                        <div class="acoes-flex">
+                            <h:panelGroup rendered="#{mb.ativo}">
+                                <p:commandButton icon="pi pi-cog" title="Editar" 
+                                                 styleClass="rounded-button ui-button-success" 
+                                                 action="#{managerMembro.redirecionarParaEdicao(mb)}" 
+                                                 process="@this" />
+
+                                <p:commandButton icon="pi pi-eye" title="Ver Dados" 
+                                                 styleClass="rounded-button ui-button-info" 
+                                                 action="#{managerMembro.selecionarMembro(mb)}" 
+                                                 update=":formPagamentos:dialogdados" 
+                                                 oncomplete="PF('dlgdados').show()" />
+
+                                <p:commandButton icon="pi pi-id-card" title="Carteirinha" 
+                                                 styleClass="rounded-button ui-button-warning" 
+                                                 ajax="false" 
+                                                 onclick="PF('statusDialog').show();
+                                                         setTimeout(function () {
+                                                             PF('statusDialog').hide();
+                                                         }, 2000);
+                                                         window.open('#{request.contextPath}/relatorio/carteirinha?id=#{mb.id}', '_blank');
+                                                                 return false;" />
+
+                                <p:commandButton icon="pi pi-times" title="Excluir"
+                                                 styleClass="ui-button-danger rounded-button" 
+                                                 action="#{managerMembro.excluirMembro(mb)}" 
+                                                 process="@this" update="tabelaMembros :formPagamentos:growl">
+                                    <p:confirm header="Confirmação" message="Excluir este membro?" icon="pi pi-exclamation-triangle"/>
+                                </p:commandButton>
+                            </h:panelGroup>
+
+                            <p:commandButton value="Reativar" icon="pi pi-refresh" 
+                                             rendered="#{!mb.ativo}"
+                                             styleClass="rounded-button ui-button-success w-full" 
+                                             action="#{managerMembro.reativarMembro(mb)}" 
+                                             update="tabelaMembros :formPagamentos:growl" />
+                        </div>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+
+            <!-- DIALOG DADOS PESSOAIS -->
+            <p:dialog header="Dados Pessoais" widgetVar="dlgdados" modal="true" 
+                      id="dialogdados" responsive="true" width="95%" style="max-width: 500px">
+                <div class="ui-fluid text-center">
+
+
+                <h:graphicImage
+    value="/imagemMembro?id=#{managerMembro.membro.id}"
+    style="width:120px;
+           height:120px;
+           border-radius:50%;
+           border:2px solid #ddd;
+           margin-bottom:15px"/>
+
+                    <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank text-left">
+                        <h:outputLabel value="Nome:" style="font-weight:bold" />
+                        <h:outputText value="#{managerMembro.membro.nome}" />
+
+                        <h:outputLabel value="CPF:" style="font-weight:bold" />
+                        <h:outputText value="#{managerMembro.membro.cpf}" />
+
+                        <h:outputLabel value="Função:" style="font-weight:bold" />
+                        <h:outputText value="#{managerMembro.membro.cargo}" />
+
+                        <h:outputLabel value="Batismo:" style="font-weight:bold" />
+                        <h:outputText value="#{managerMembro.membro.batismo}" />
+                    </p:panelGrid>
+                </div>
+            </p:dialog>
+
+            <!-- CONFIRMAÇÃO GLOBAL -->
+            <p:confirmDialog global="true" responsive="true" width="350">
+                <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+                <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" />
+            </p:confirmDialog>
+
+            <!-- STATUS LOADING -->
+            <p:dialog widgetVar="statusDialog" modal="true" closable="false" draggable="false" 
+                      resizable="false" showHeader="false">
+                <div class="text-center p-3">
+                    <i class="pi pi-spin pi-spinner" style="font-size: 2rem; color: #001a75"></i><br/>
+                    <h:outputText value="Aguarde..." />
+                </div>
+            </p:dialog>
+        </h:form>
+    </ui:define>
+</ui:composition>

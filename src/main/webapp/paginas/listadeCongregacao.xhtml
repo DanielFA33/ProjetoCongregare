@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//pt-br" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"      
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+
+        <ui:define name="titulo">Lista de Congregações</ui:define>
+
+        <ui:define name="conteudo">
+            <h:form id="formCongregacoes">
+                <p:growl id="growl" showDetail="true" />
+
+                <p:panel header="Lista de Congregações" styleClass="card-principal">
+
+                    <!-- ÁREA DE FILTRO RESPONSIVA -->
+                    <div class="ui-fluid">
+                        <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" 
+                                     columnClasses="ui-grid-col-10, ui-grid-col-2">
+
+                            <h:panelGroup>
+                                <p:outputLabel for="igreja" value="Buscar Congregação:" style="font-weight:bold" />
+                                <p:selectOneMenu id="igreja" value="#{dashBoradManagerCongregacao.congregacaoIdFiltro}" 
+                                                 filter="true" filterMatchMode="contains">
+                                    <f:selectItem itemLabel="Selecione uma opção" itemValue="#{null}" />
+                                    <f:selectItems value="#{dashBoradManagerCongregacao.congregacoes}" var="c" 
+                                                   itemLabel="#{c.nome}" itemValue="#{c.id}" />
+                                </p:selectOneMenu>
+                            </h:panelGroup>
+
+                            <h:panelGroup>
+                                <p:outputLabel value="&#160;" styleClass="ui-hidden-accessible" /> <!-- Espaçador PC -->
+                                <p:commandButton value="Pesquisar" icon="pi pi-search"
+                                                 action="#{dashBoradManagerCongregacao.pesquisarcongregacao}" 
+                                                 update="tabela growl" style="margin-top: 5px" />
+                            </h:panelGroup>
+                        </p:panelGrid>
+                    </div>
+
+                    <!-- INFO DE TOTAL -->
+                    <p:staticMessage severity="info" summary="TOTAL" 
+                                     detail="Membros cadastrados: #{dashBoradManagerCongregacao.totalGeralMembros}" 
+                                     style="width: 100%; margin: 20px 0;" />
+
+                    <!-- TABELA RESPONSIVA -->
+                    <p:dataTable id="tabela" value="#{dashBoradManagerCongregacao.congregacoes}" var="i" 
+                                 emptyMessage="Nenhuma congregação encontrada." 
+                                 paginator="true" rows="10" 
+                                 reflow="true" 
+                                 paginatorPosition="bottom">
+
+                        <p:column headerText="Nome" sortBy="#{i.nome}">
+                            <h:outputText value="#{i.nome}" style="font-weight:bold" />
+                        </p:column>
+
+                        <p:column headerText="Dirigente">
+                            <h:outputText value="#{i.nomeDirigente}" />
+                        </p:column>
+
+                        <p:column headerText="Membros" style="text-align: center;">
+                            <p:tag value="#{dashBoradManagerCongregacao.quantidadeMembrosPorCongregacao(i)}" severity="warning" />
+                        </p:column>
+
+                        <p:column headerText="Estado" style="text-align: center;">
+                            <h:outputText value="#{i.estado}" />
+                        </p:column>
+
+                        <p:column headerText="Ações" style="text-align: center;">
+                            <div class="acoes-flex">
+                                <!-- Botões de Ação quando Ativo -->
+                                <p:commandButton icon="pi pi-cog" title="Editar"
+                                                 styleClass="rounded-button ui-button-success" 
+                                                 action="#{dashBoradManagerCongregacao.redirecionarParaEdicao(i)}" 
+                                                 process="@this" rendered="#{i.ativo}" />
+
+                                <p:commandButton icon="pi pi-print" title="Relatório"
+                                                 styleClass="rounded-button ui-button-info" 
+                                                 action="#{dashBoradManagerCongregacao.gerarRelatorioDialog(i)}" 
+                                                 process="@this" update=":formCongregacoes:dialogRelatorio" 
+                                                 oncomplete="PF('dialogRelatorio').show()" rendered="#{i.ativo}" />
+
+                                <p:commandButton icon="pi pi-trash" title="Excluir"
+                                                 styleClass="ui-button-danger rounded-button" 
+                                                 action="#{dashBoradManagerCongregacao.excluirCongregacao(i)}" 
+                                                 process="@this" update="@form" rendered="#{i.ativo}">
+                                    <p:confirm header="Confirmação" message="Deseja excluir esta congregação?" icon="pi pi-exclamation-triangle"/>
+                                </p:commandButton>
+
+                                <!-- Botão Reativar -->
+                                <p:commandButton value="Reativar" icon="pi pi-refresh" 
+                                                 action="#{dashBoradManagerCongregacao.reativarCongregacao(i)}" 
+                                                 update="@form" rendered="#{not i.ativo}" 
+                                                 styleClass="ui-button-help w-full" />
+                            </div>
+                        </p:column>
+                    </p:dataTable>
+                </p:panel>
+
+                <!-- DIALOGO DE RELATÓRIO RESPONSIVO -->
+                <p:dialog id="dialogRelatorio" widgetVar="dialogRelatorio" header="Gerar Relatório" 
+                          modal="true" responsive="true" width="95%" style="max-width: 450px">
+
+                    <div class="ui-fluid">
+                        <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank">
+                            <h:panelGroup>
+                                <p:outputLabel value="Congregação:" style="font-weight:bold" /><br/>
+                                <h:outputText value="#{dashBoradManagerCongregacao.congregacaoSelecionada.nome}" />
+                            </h:panelGroup>
+
+                            <h:panelGroup>
+                                <p:outputLabel value="Tipo de Relatório:" />
+                                <p:selectOneMenu value="#{dashBoradManagerCongregacao.tipoRelatorio}">
+                                    <f:selectItem itemLabel="Selecione" itemValue="" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="Dízimos" itemValue="Dizimos" />
+                                    <f:selectItem itemLabel="Missões" itemValue="Missoes" />
+                                    <f:selectItem itemLabel="Ofertas" itemValue="Ofertas" />
+                                    <f:selectItem itemLabel="Fechamento" itemValue="Fechamento" />
+                                </p:selectOneMenu>
+                            </h:panelGroup>
+                            <h:panelGroup>
+                                <p:outputLabel value="Data Início:" />
+                                <p:datePicker id="dataInicio" value="#{dashBoradManagerCongregacao.dataInicio}" pattern="dd/MM/yyyy" showIcon="true" monthNavigator="true" yearNavigator="true" yearRange="1940:2030" required="true" styleClass="w-full" style="display: inline-flex;" />
+                            </h:panelGroup>
+
+                            <h:panelGroup>
+                                <p:outputLabel value="Data Fim:" />
+                                <p:datePicker id="dataFim" value="#{dashBoradManagerCongregacao.dataFim}" pattern="dd/MM/yyyy" showIcon="true" monthNavigator="true" yearNavigator="true" yearRange="1940:2030" required="true" styleClass="w-full" style="display: inline-flex;" />
+                            </h:panelGroup>
+
+
+                        </p:panelGrid>
+                    </div>
+
+                    <f:facet name="footer">
+                        <p:commandButton value="Gerar Relatório" icon="pi pi-file-pdf" 
+                                         styleClass="ui-button-success w-full" 
+                                         action="#{dashBoradManagerCongregacao.abrirRelatorioEmNovaAba}" 
+                                         ajax="false" onclick="PF('statusDialog').show();" />
+                    </f:facet>
+                </p:dialog>
+
+                <!-- COMPONENTES DE SUPORTE -->
+                <p:confirmDialog global="true" responsive="true" width="300">
+                    <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+                    <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" />
+                </p:confirmDialog>
+
+                <p:dialog widgetVar="statusDialog" modal="true" closable="false" draggable="false" 
+                          resizable="false" showHeader="false">
+                    <div class="text-center p-3">
+                        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i><br/>
+                        <h:outputText value="Processando..." />
+                    </div>
+                </p:dialog>
+            </h:form>
+
+            <style>
+                /* Correção para o botão do DatePicker/Calendar não engolir o input */
+                .ui-fluid .ui-calendar .ui-datepicker-trigger.ui-button,
+                .ui-fluid .p-datepicker .ui-datepicker-trigger.ui-button {
+                    width: 3.5em !important;
+                    padding: 0 !important;
+                    flex: 0 0 auto !important;
+                }
+
+                /* Força a caixa de texto do calendário a retomar o alinhamento correto */
+                .ui-fluid .ui-calendar,
+                .ui-fluid .p-datepicker {
+                    display: inline-flex !important;
+                    width: 100% !important;
+                }
+                .ui-fluid .ui-calendar .ui-inputtext,
+                .ui-fluid .p-datepicker input {
+                    flex: 1 1 auto !important;
+                    width: 100% !important;
+                }
+
+            </style>
+
+
+        </ui:define>
+    </ui:composition>
+
+</html>

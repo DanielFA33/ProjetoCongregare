@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <h:head>
+        <title>Login</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+        <link rel="shortcut icon" type="image/x-icon" href="#{request.contextPath}/favicon.ico" />
+        <link rel="shortcut icon" type="image/x-icon" href="#{request.contextPath}/imagens/favicon_1.ico" />
+
+        <h:outputStylesheet library="css" name="login.css" />
+    </h:head>
+
+    <h:body>
+
+        <div class="login-container fade-in">
+
+            <!-- Lado esquerdo com a imagem -->
+            <div class="login-left">
+                <p:graphicImage name="igreja.png" library="img" style="width: 900px;" />
+            </div>
+
+            <!-- Lado direito com o card de login -->
+            <div class="login-right">
+                <div class="login-card">
+
+                    <h2>Efetuar Login</h2>
+
+                    <!-- FORMULÁRIO DO LOGIN -->
+                    <h:form id="loginForm">
+                        <!-- Campos de Usuário e Senha aqui... -->
+                        <p:inputText id="txtUsuario"
+                                     value="#{controleLogin.usuario}"
+                                     placeholder="Usuário"
+                                     required="true"
+                                     requiredMessage="Nome de usuário deve ser informado"
+                                     styleClass="login-input" />
+
+                        <p:password id="txtSenha"
+                                    value="#{controleLogin.senha}"
+                                    placeholder="Senha"
+                                    required="true"
+                                    requiredMessage="A senha de usuário deve ser informada"
+                                    styleClass="login-input" />
+                        <p:spacer width="10" />
+
+                        <!-- Container centralizador -->
+                        <div class="login-actions-container">
+
+                            <p:commandButton value="Entrar" icon="pi pi-sign-in" 
+                                             action="#{controleLogin.efetuarLogin}" 
+                                             ajax="false" styleClass="btn-login-main" />
+
+                            <p:button value="Cadastrar Nova Igreja" icon="pi pi-plus" 
+                                      outcome="/paginas/cadastroCliente?faces-redirect=true" 
+                                      styleClass="btn-login-secondary" />
+
+                            <p:commandButton value="Recuperar Senha" icon="pi pi-key" 
+                                             type="button" 
+                                             onclick="window.location.href = '#{request.contextPath}/paginas/recuperarSenha.xhtml'" 
+                                             styleClass="ui-button-flat btn-login-flat" />
+                        </div>
+                    </h:form>
+
+
+                    <p:spacer width="10" />
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="login-container fade-in">
+
+            <!-- Conteúdo -->
+
+        </div>
+        <footer class="login-footer">
+
+            <div class="footer-left">
+                © 2026 Congregare Tecnologia. Todos os direitos reservados.
+            </div>
+
+            <div class="footer-center">
+
+                <a href="tel:+5586999999999">
+                    <i class="pi pi-phone"></i>
+                    (86) 99999-9999
+                </a>
+
+                <span>|</span>
+
+                <a href="mailto:suporte@congregare.com.br">
+                    <i class="pi pi-envelope"></i>
+                    suporte@congregare.com.br
+                </a>
+
+                <span>|</span>
+
+                <span>
+                    <i class="pi pi-clock"></i>
+                    Seg. a Sex. 08:00 às 18:00
+                </span>
+
+            </div>
+
+            <div class="footer-right">
+
+                <a href="#{request.contextPath}/paginas/politicaDePrivacidade.xhtml">
+                    Política de Privacidade
+                </a>
+
+                <span>|</span>
+
+                <a href="#{request.contextPath}/paginas/TermosDeUso.xhtml">
+                    Termos de Uso
+                </a>
+
+                <span>Versão 1.0.0</span>
+
+            </div>
+
+        </footer>
+
+    </h:body>
+</html>
+

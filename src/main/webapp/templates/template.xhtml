@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <h:head>
+        <title><ui:insert name="titulo" /></title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <h:outputStylesheet library="css" name="stilo.css" />
+        <h:outputStylesheet library="css" name="login.css" />
+        <h:outputScript library="js" name="scripts.js" />
+        <h:outputScript library="js" name="cpf.js" target="head" />
+        <link rel="shortcut icon" type="image/x-icon" href="#{request.contextPath}/imagens/favicon_1.ico" />
+    </h:head>
+
+    <h:body>
+
+        <!-- Growl global com ID único -->
+        <p:growl id="templateGrowlGlobal" showDetail="true" life="5000" />
+
+        <div class="menu-overlay" onclick="fecharMenu()"></div>
+
+        <div class="layout-wrapper">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="sidebarMenu">
+                <div class="menu-header">
+                    <p:graphicImage name="Assembleia_de_Deus.png"
+                                    library="imagens"
+                                    styleClass="logo-sistema" />
+                </div>
+
+                <h:form id="formSidebar">
+
+                    <p:menu styleClass="menu-lateral">
+                        <p:menuitem value="Início" icon="pi pi-home" outcome="/index.xhtml" />
+                        <p:menuitem value="Cadastro de Membros" icon="pi pi-users"
+                                    outcome="/paginas/cadastroMembros.xhtml"
+                                    disabled="#{controleLogin.assinaturaBloqueada}" />
+                        <p:menuitem value="Pesquisar Membros" icon="pi pi-search"
+                                    outcome="/paginas/pesquisarMembros.xhtml"
+                                    disabled="#{controleLogin.assinaturaBloqueada}" />
+                    </p:menu>
+
+                    <p:menu toggleable="true" styleClass="menu-lateral1">
+                        <p:submenu label="Funcionários" disabled="#{controleLogin.assinaturaBloqueada}">
+                            <p:menuitem value="Cadastrar Funcionários" outcome="/paginas/cadastroFuncionario.xhtml" />
+                            <p:menuitem value="Lista de Funcionários" outcome="/paginas/listaDeFuncionario.xhtml" />
+                        </p:submenu>
+                    </p:menu>
+
+                    <ui:fragment rendered="#{controleLogin.usuarioLogado.temPermissao('ADMINISTRADOR')}">
+                        <p:menu toggleable="true" styleClass="menu-lateral1">
+                            
+                                <p:menuitem value="Cadastrar Congregação" icon="pi pi-user-plus"
+                                            outcome="/paginas/cadastrarCongregacao.xhtml"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+                                <p:menuitem value="Listar Congregações" icon="pi pi-list-check"
+                                            outcome="/paginas/listadeCongregacao.xhtml"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+                            
+                        </p:menu>
+                    </ui:fragment>
+
+                    <ui:fragment rendered="#{controleLogin.usuarioLogado.temPermissao('ADMINISTRADOR')}">
+                        <p:menu toggleable="true" styleClass="menu-lateral1">
+                            <p:submenu label="Financeiro">
+                                <p:menuitem value="Cadastrar Dízimo" icon="pi pi-dollar"
+                                            outcome="/paginas/cadastroDizimo.xhtml"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+                                <p:menuitem value="Cadastrar Missões" icon="pi pi-dollar"
+                                            outcome="/paginas/cadastroMissoes.xhtml"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+                                <p:menuitem value="Cadastrar Ofertas" icon="pi pi-dollar"
+                                            outcome="/paginas/cadastroOfertas.xhtml"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+                                <p:menuitem value="Cadastro de Usuários" icon="pi pi-user-plus"
+                                            outcome="/paginas/cadastroUsuario.xhtml"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+                                <p:menuitem value="Valores Cadastrados" icon="pi pi-wallet"
+                                            outcome="/paginas/financeiro.xhtml"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+                            </p:submenu>
+                        </p:menu>
+                    </ui:fragment>
+
+                    <ui:fragment rendered="#{controleLogin.usuarioLogado.temPermissao('ADMINISTRADOR')}">
+                        <p:menu toggleable="true" styleClass="menu-lateral1">
+                            
+                                <p:menuitem value="Visualizar Assinatura"
+                                            icon="pi pi-eye"
+                                            outcome="/paginas/assinatura.xhtml" />
+
+                                <p:menuitem value="Cancelar Assinatura"
+                                            icon="pi pi-times"
+                                            action="#{assinaturaManager.cancelarAssinatura}"
+                                            update=":templateGrowlGlobal :formSidebar"
+                                            disabled="#{controleLogin.assinaturaBloqueada}" />
+
+                                <p:menuitem value="Reativar Assinatura"
+                                            icon="pi pi-refresh"
+                                            action="#{assinaturaManager.reativarAssinatura}"
+                                            update=":templateGrowlGlobal :formSidebar"
+                                            disabled="#{controleLogin.assinaturaAtiva}" />
+                            
+                        </p:menu>
+                    </ui:fragment>
+
+                </h:form>
+            </aside>
+
+            <!-- CONTEÚDO -->
+            <div class="main-content">
+
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menu">
+                            <i class="pi pi-bars"></i>
+                        </button>
+
+                        <span class="igreja-nome" >
+                            Igreja: #{controleLogin.nomeIgreja}
+                        </span>
+                    </div>
+
+                    <div class="topbar-right">
+                        <h:form id="formLogout">
+                            <p:commandButton icon="pi pi-power-off"
+                                             title="Sair"
+                                             action="#{controleLogin.logout}"
+                                             ajax="false"
+                                             styleClass="logout-btn" />
+                        </h:form>
+                    </div>
+                </header>
+
+                <main class="page-content">
+                    <ui:insert name="conteudo" />
+                </main>
+
+            </div>
+        </div>
+
+        <ui:include src="/templates/ajaxstatus.xhtml" />
+
+        <script>
+            function toggleMenu() {
+                const sidebar = document.querySelector('.sidebar');
+                const overlay = document.querySelector('.menu-overlay');
+
+                if (sidebar) {
+                    sidebar.classList.toggle('ativo');
+                }
+
+                if (overlay) {
+                    overlay.classList.toggle('ativo');
+                }
+            }
+
+            function fecharMenu() {
+                const sidebar = document.querySelector('.sidebar');
+                const overlay = document.querySelector('.menu-overlay');
+
+                if (sidebar) {
+                    sidebar.classList.remove('ativo');
+                }
+
+                if (overlay) {
+                    overlay.classList.remove('ativo');
+                }
+            }
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 768) {
+                    fecharMenu();
+                }
+            });
+        </script>
+
+    </h:body>
+</html>

@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"      
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Lista de Funcionarios</ui:define> 
+        <ui:define name="conteudo">
+
+            <h:form id="formCadastro">
+
+                <div >
+                    <h3>Lista de Funcionarios</h3>
+
+                    <p:dataTable id="tabelafuncionario" value="#{managerFuncionario.funcionarios}" var="os"
+                                 paginator="true" rows="10" paginatorPosition="bottom"   style=" max-width: 1200px; margin-left: 220px; margin-top: 30px"
+                                 rowsPerPageTemplate="5,10,15" emptyMessage="Nenhum funcionario encontrado." reflow="true">
+
+                        <p:column headerText="Matricula" >
+                            <h:outputText value="#{os.id}"  />
+                        </p:column>
+                        <p:column headerText="Cliente">
+                            <h:outputText value="#{os.nome}" />
+                        </p:column>
+
+                        <p:column headerText="Servico">
+                            <h:outputText value="#{os.funcao}" />
+                        </p:column>
+
+                        <p:column headerText="Descrição">
+                            <h:outputText value="#{os.cpf}" />
+                        </p:column>
+
+                        <p:column headerText="Data">
+                            <h:outputText value="#{os.dataAdmisao}">
+                                <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Valor">
+                            <h:outputText value="">
+                                <f:convertNumber type="currency" currencySymbol="R$" />
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Contato">
+                            <p:tag value="#{os.telefone}"  />
+                        </p:column>
+
+                        <p:column headerText="Alterar Status">
+                            <p:button  icon="pi pi-eye" href="ordensDeServico.xhtml?visualizar=#{os.id}"/>        
+
+                        </p:column>
+
+                    </p:dataTable>
+                </div>
+
+            </h:form>
+        </ui:define> 
+    </ui:composition>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

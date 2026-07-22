@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/templates/template.xhtml">
+
+    <ui:define name="titulo">Financeiro</ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="formDashboard">
+            <p:growl id="growlFinanceiro" showDetail="true" />
+
+            <div class="financeiro-page" style="padding: 10px;">
+                
+                <!-- CARDS DE RESUMO: Agora usam Grid que empilha no celular -->
+                <div class="ui-fluid">
+                    <p:panelGrid columns="6" layout="grid" styleClass="ui-panelgrid-blank financeiro-cards"
+                                 columnClasses="ui-grid-col-2, ui-grid-col-2, ui-grid-col-2, ui-grid-col-2, ui-grid-col-4">
+                        
+                        <p:panel header="Dízimos" styleClass="financeiro-card text-center">
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalDizimos}" styleClass="value-box" style="color: #2e7d32">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR" />
+                            </h:outputText>
+                        </p:panel>
+
+                        <p:panel header="Ofertas" styleClass="financeiro-card text-center">
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalOfertas}" styleClass="value-box" style="color: #0277bd">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR" />
+                            </h:outputText>
+                        </p:panel>
+
+                        <p:panel header="Missões" styleClass="financeiro-card text-center">
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalMissoes}" styleClass="value-box" style="color: #ef6c00">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR" />
+                            </h:outputText>
+                        </p:panel>
+
+                        <p:panel header="Saídas" styleClass="financeiro-card text-center">
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalSaidas}" styleClass="value-box" style="color: #c62828">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR" />
+                            </h:outputText>
+                        </p:panel>
+
+                        <p:panel header="Valor Real (Saldo)" styleClass="financeiro-card text-center saldo-destaque">
+                            <h:outputText value="#{dashBoradManagerCongregacao.saldoFinal}" styleClass="value-box" style="font-size: 1.4rem; font-weight: bold;">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR" />
+                            </h:outputText>
+                        </p:panel>
+                    </p:panelGrid>
+                </div>
+
+                <!-- ÁREA DE CÁLCULO E AÇÕES -->
+                <div class="ui-fluid" style="margin-top: 20px;">
+                    <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-4, ui-grid-col-8">
+                        
+                        <!-- COLUNA ESQUERDA: AÇÕES RÁPIDAS -->
+                        <h:panelGroup styleClass="financeiro-actions">
+                            <p:commandButton value="Cadastrar Saída" icon="pi pi-plus-circle" 
+                                             onclick="PF('dialogSaida').show()" type="button" 
+                                             styleClass="ui-button-raised w-full" style="margin-bottom: 10px" />
+                            
+                            <p:commandButton value="Fechar Caixa" icon="pi pi-lock" 
+                                             styleClass="ui-button-danger ui-button-raised w-full" 
+                                             action="/paginas/fechamento.xhtml" process="@this" />
+                        </h:panelGroup>
+
+                        <!-- COLUNA DIREITA: CÁLCULO SALÁRIO -->
+                        <p:panel header="Cálculo Salário do Pastor">
+                            <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-6, ui-grid-col-6">
+                                <h:panelGroup>
+                                    <p:outputLabel value="Total base (Dízimos + Ofertas):" style="font-weight:bold" />
+                                    <div style="padding: 10px 0;">
+                                        <h:outputText value="#{dashBoradManagerCongregacao.totalDizimos + dashBoradManagerCongregacao.totalOfertas}">
+                                            <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR" />
+                                        </h:outputText>
+                                    </div>
+                                </h:panelGroup>
+
+                                <h:panelGroup>
+                                    <p:outputLabel value="Porcentagem (%):" style="font-weight:bold" />
+                                    <p:inputNumber value="#{dashBoradManagerCongregacao.porcentagem}" decimalPlaces="1" symbol="%" symbolPosition="s" />
+                                </h:panelGroup>
+
+                                <p:commandButton value="Gerar Salário" icon="pi pi-percentage" 
+                                                 actionListener="#{dashBoradManagerCongregacao.calcularSalarioPastor}" 
+                                                 update="salarioPanel" styleClass="ui-button-success" />
+                                
+                                <p:commandButton value="Fechar Mês" icon="pi pi-calendar-times" 
+                                                 action="#{dashBoradManagerCongregacao.zerarOfertaseDIzimos()}" 
+                                                 update="@form" styleClass="ui-button-danger">
+                                    <p:confirm header="Atenção" message="Deseja zerar os valores para o novo mês?" icon="pi pi-exclamation-triangle" />
+                                </p:commandButton>
+                            </p:panelGrid>
+
+                            <p:separator />
+                            
+                            <p:outputLabel value="Salário Calculado:" style="font-weight:bold; display:block; margin-top:10px" />
+                            <p:inputNumber id="salarioPanel" value="#{dashBoradManagerCongregacao.salarioPastor}" 
+                                           decimalPlaces="2" symbol="R$ " readonly="true" 
+                                           inputStyle="font-size: 1.5rem; font-weight: bold; color: #2e7d32; text-align: center;" />
+                        </p:panel>
+                    </p:panelGrid>
+                </div>
+            </div>
+
+            <!-- DIALOG CADASTRAR SAÍDA (RESPONSIVO) -->
+            <p:dialog id="dialogSaida" widgetVar="dialogSaida" header="Cadastrar Saída" 
+                      modal="true" responsive="true" width="90%" style="max-width: 500px">
+                <div class="ui-fluid">
+                    <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank">
+                        <h:panelGroup>
+                            <p:outputLabel value="Valor da Saída:" style="font-weight:bold" />
+                            <p:inputNumber value="#{dashBoradManagerCongregacao.saida.valor}"  symbol="R$ " decimalPlaces="2" 
+               decimalSeparator="." thousandSeparator="," />
+                        </h:panelGroup>
+                        
+                        <h:panelGroup>
+                            <p:outputLabel value="Descrição / Motivo:" style="font-weight:bold" />
+                            <p:inputText value="#{dashBoradManagerCongregacao.saida.descricao}" placeholder="Ex: Conta de Luz" />
+                        </h:panelGroup>
+                    </p:panelGrid>
+                </div>
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar Saída" actionListener="#{dashBoradManagerCongregacao.cadastrarSaida()}" 
+                                     icon="pi pi-check" update=":formDashboard" 
+                                     oncomplete="PF('dialogSaida').hide()" styleClass="ui-button-success" />
+                </f:facet>
+            </p:dialog>
+
+            <!-- CONFIRMAÇÃO -->
+            <p:confirmDialog global="true" responsive="true" width="350">
+                <p:commandButton value="Cancelar" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+                <p:commandButton value="Confirmar" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" />
+            </p:confirmDialog>
+
+        </h:form>
+    </ui:define>
+</ui:composition>

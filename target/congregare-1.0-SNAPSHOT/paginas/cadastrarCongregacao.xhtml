@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"      
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Congregare</ui:define> 
+        <ui:define name="conteudo">
+
+            <h:form  id="formCadastroIgraja">
+                <p:growl id="growl" showDetail="true" />
+                <p:panel header="Cadastro de Congregações" style="max-width: 850px; margin-top: 80px; margin-left: 200px; text-align: center;" >
+                    <p:fieldset legend="Dados">
+                        <div class="membro">
+                         
+                             <p:outputLabel for="congregacao" value="Nome da Congregação:" />
+                            <p:inputText id="congregacao" value="#{dashBoradManagerCongregacao.congregacao.nome}" />
+
+                            
+                            <p:outputLabel for="dirigente" value="Nome do Dirigente:" />
+                            <p:inputText id="dirigente" value="#{dashBoradManagerCongregacao.congregacao.nomeDirigente}" />
+
+                            <p:outputLabel for="logradouro" value="Logradouro:" />
+                            <p:inputText id="logradouro" value="#{dashBoradManagerCongregacao.endereco.logradou}" />
+
+                            <p:outputLabel for="numero" value="Número:" />
+                            <p:inputText id="numero" value="#{dashBoradManagerCongregacao.endereco.numerocasa}"  />
+
+                            <p:outputLabel for="bairro" value="Bairro:" />
+                            <p:inputText id="bairro" value="#{dashBoradManagerCongregacao.endereco.bairro}"  />
+
+                            <p:outputLabel for="cidade" value="Cidade:" />
+                            <p:inputText id="cidade" value="#{dashBoradManagerCongregacao.endereco.cidade}"  />
+
+                            <p:outputLabel for="estado" value="Estado:" />
+                            <p:selectOneMenu id="estado" value="#{dashBoradManagerCongregacao.congregacao.estado}" >
+                                <f:selectItem itemLabel="Selecione o Estado" itemValue=""  />  
+                                <f:selectItems value="#{dashBoradManagerCongregacao.estados}" />
+                            </p:selectOneMenu>
+
+                            <p:outputLabel for="cep" value="CEP:" />
+                            <p:inputMask id="cep" mask="99999-999" value="#{dashBoradManagerCongregacao.endereco.cep}" />
+
+                        </div>
+
+                        <p:separator />
+
+                        <p:panelGrid columns="2" style="margin-top: 20px;" columnClasses="center,center">
+                            <p:commandButton value="Salvar" icon="pi pi-save"
+                                             action="#{dashBoradManagerCongregacao.salvarCongregacao()}" process="@form"
+                                         update="@form"
+                                             rendered="#{dashBoradManagerCongregacao.mostrarBotaoSalvar}"/>
+
+                               <p:commandButton value="Alterar Dados"
+                                         action="#{dashBoradManagerCongregacao.atualizarDados()}"
+                                         icon="pi pi-pencil"
+                                         process="@form"
+                                         update="@form"
+                                         rendered="#{dashBoradManagerCongregacao.mostrarBotaoAlterarStatus}" />
+           
+                        </p:panelGrid>
+                    </p:fieldset>
+                </p:panel>
+
+            </h:form>
+        </ui:define> 
+    </ui:composition>
+</html>

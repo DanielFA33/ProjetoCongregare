@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://w3.org"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Cadastro de Funcionário</ui:define>
+
+        <ui:define name="conteudo">
+            <h:form id="formFuncionario">
+                <p:growl id="growl" showDetail="true" />
+
+                <!-- Card Centralizado -->
+                <p:panel header="Cadastro de Funcionário" styleClass="card-principal" 
+                         style="max-width: 900px; margin: 20px auto;">
+                    
+                    <div class="ui-fluid"> <!-- Isso força os campos a terem 100% de largura -->
+                        
+                        <!-- DADOS PESSOAIS -->
+                        <p:fieldset legend="Dados Pessoais" style="margin-bottom: 20px;">
+                            <p:panelGrid columns="4" layout="grid" styleClass="ui-panelgrid-blank" 
+                                         columnClasses="ui-grid-col-2, ui-grid-col-4, ui-grid-col-2, ui-grid-col-4">
+                                
+                                <p:outputLabel for="nome" value="Nome Completo:" style="font-weight: bold;" />
+                                <p:inputText id="nome" value="#{managerFuncionario.funcionario.nome}" required="true" />
+
+                                
+                                 <p:outputLabel for="dataNasc" value="Data de Nascimento:" />
+                            <p:datePicker id="dataNasc" value="#{managerFuncionario.funcionario.dataNascimento}" pattern="dd/MM/yyyy"  showIcon="true"    monthNavigator="true"   yearNavigator="true"  yearRange="1940:2030"  required="true" />
+
+
+                                <p:outputLabel for="cpf" value="CPF:" style="font-weight: bold;" />
+                                <p:inputMask id="cpf" mask="999.999.999-99" value="#{managerFuncionario.funcionario.cpf}" required="true" />
+
+                                <p:outputLabel for="telefone" value="Telefone:" style="font-weight: bold;" />
+                                <p:inputMask id="telefone" mask="(99) 99999-9999" value="#{managerFuncionario.funcionario.telefone}" />
+
+                                <p:outputLabel for="rg" value="RG:" style="font-weight: bold;" />
+                                <p:inputText id="rg" value="#{managerFuncionario.funcionario.rg}" />
+
+                                <p:outputLabel for="email" value="E-mail:" style="font-weight: bold;" />
+                                <p:inputText id="email" value="#{managerFuncionario.funcionario.email}" />
+                            </p:panelGrid>
+                        </p:fieldset>
+
+                        <!-- ENDEREÇO E CARGO -->
+                        <p:fieldset legend="Endereço e Cargo">
+                            <p:panelGrid columns="4" layout="grid" styleClass="ui-panelgrid-blank" 
+                                         columnClasses="ui-grid-col-2, ui-grid-col-4, ui-grid-col-2, ui-grid-col-4">
+                                
+                                <p:outputLabel for="logradouro" value="Endereço:" style="font-weight: bold;" />
+                                <p:inputText id="logradouro" value="#{managerFuncionario.endereco.rua}" />
+
+                                <p:outputLabel for="bairro" value="Bairro:" style="font-weight: bold;" />
+                                <p:inputText id="bairro" value="#{managerFuncionario.endereco.bairro}" />
+
+                                <p:outputLabel for="numero" value="Número:" style="font-weight: bold;" />
+                                <p:inputText id="numero" value="#{managerFuncionario.endereco.numerocasa}" />
+
+                                <p:outputLabel for="cidade" value="Cidade:" style="font-weight: bold;" />
+                                <p:inputText id="cidade" value="#{managerFuncionario.endereco.cidade}" />
+
+                                <p:outputLabel for="estado" value="Estado:" style="font-weight: bold;" />
+                                <p:selectOneMenu id="estado" value="#{managerFuncionario.endereco.estado}">
+                                    <f:selectItem itemLabel="Selecione" itemValue="" />
+                                    <f:selectItems value="#{managerFuncionario.estados}" />
+                                </p:selectOneMenu>
+
+                                <p:outputLabel for="cep" value="CEP:" style="font-weight: bold;" />
+                                <p:inputMask id="cep" mask="99999-999" value="#{managerFuncionario.endereco.cep}" />
+
+                                <p:outputLabel for="funcao" value="Cargo:" style="font-weight: bold;" />
+                                <p:selectOneMenu id="funcao" value="#{managerFuncionario.funcionario.funcao}">
+                                    <f:selectItem itemLabel="Selecione" itemValue="" />
+                                    <f:selectItems value="#{managerFuncionario.funcoes}" />
+                                </p:selectOneMenu>
+
+                                <p:outputLabel for="admissao" value="Admissão:" style="font-weight: bold;" />
+                                <p:datePicker id="admissao" value="#{managerFuncionario.funcionario.dataAdmisao}" 
+                                              pattern="dd/MM/yyyy" showIcon="true" mask="true" />
+                            </p:panelGrid>
+                        </p:fieldset>
+
+                        <!-- BOTÃO SALVAR -->
+                        <div style="margin-top: 30px; display: flex; justify-content: center;">
+                            <p:commandButton value="Salvar Funcionário" icon="pi pi-save" 
+                                             action="#{managerFuncionario.salvarFuncionario()}" 
+                                             process="@form" update="@form" 
+                                             styleClass="ui-button-success ui-button-raised" 
+                                             style="width: auto; min-width: 250px; height: 50px;" />
+                        </div>
+                    </div>
+                </p:panel>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

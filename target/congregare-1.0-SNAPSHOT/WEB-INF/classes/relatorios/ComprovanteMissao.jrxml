@@ -1,0 +1,63 @@
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 7.0.1-573496633c2b4074e32f433154b543003f7d2498  -->
+<jasperReport name="ComprovanteMissao" language="java" columnCount="1" pageWidth="226" pageHeight="842" orientation="Landscape" columnWidth="186" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="49955d33-21dc-4c2b-aee3-e6e6411d8b29">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="cm"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="cm"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="nome" class="java.lang.String"/>
+	<parameter name="data" class="java.util.Date"/>
+	<parameter name="valor" class="java.math.BigDecimal"/>
+	<query language="SQL"><![CDATA[]]></query>
+	<background splitType="Stretch"/>
+	<title height="41" splitType="Stretch">
+		<element kind="staticText" uuid="185c3668-67f2-4601-8c5d-ed5b03cc2756" x="42" y="0" width="136" height="37" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Comprovante Missões]]></text>
+		</element>
+		<element kind="image" uuid="a8e8ef69-705c-484d-abfe-1927fe7131f6" x="-10" y="0" width="53" height="37">
+			<expression><![CDATA["C:/Users/atdan/Downloads/images.jpg"]]></expression>
+		</element>
+	</title>
+	<pageHeader height="6" splitType="Stretch">
+		<element kind="line" uuid="1962b64b-6df6-480d-869f-a0730e1b450c" x="0" y="3" width="187" height="1"/>
+	</pageHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<element kind="textField" uuid="a559b290-74e4-46cc-9364-9af47fd93bcf" x="30" y="16" width="100" height="14" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$P{data}]]></expression>
+			</element>
+			<element kind="staticText" uuid="f20e0ad9-4849-4326-bda7-a186e0f20485" x="0" y="16" width="100" height="30">
+				<text><![CDATA[Data:]]></text>
+			</element>
+			<element kind="staticText" uuid="c637ee50-efb7-454e-a638-f7bad419ea48" x="0" y="36" width="100" height="30">
+				<text><![CDATA[Valor R$:]]></text>
+			</element>
+			<element kind="textField" uuid="b3719c91-4fc0-41c7-bd09-0186139a3dc8" x="43" y="36" width="76" height="18" pattern="#,000.###;(#,000.###-)">
+				<expression><![CDATA[$P{valor}]]></expression>
+			</element>
+			<element kind="staticText" uuid="12081c10-d427-413f-b56b-d3ac0e9a609e" x="0" y="0" width="100" height="30">
+				<text><![CDATA[Nome:]]></text>
+			</element>
+			<element kind="textField" uuid="88374d56-df74-4990-9843-80e76ae7cbeb" x="30" y="0" width="100" height="16" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$P{nome}]]></expression>
+			</element>
+			<element kind="line" uuid="a50b7765-9bce-4417-a6c1-24903f4c8026" x="0" y="70" width="177" height="1"/>
+			<element kind="staticText" uuid="20cab608-eaae-4848-bc3d-5d26f221db4d" x="27" y="71" width="132" height="22" fontSize="9.0">
+				<text><![CDATA[Telefone: (86)9 8147-2683]]></text>
+			</element>
+			<element kind="staticText" uuid="73363fc2-f41e-45ba-a839-c17ae5042b4c" x="27" y="90" width="132" height="22" fontSize="9.0">
+				<text><![CDATA[CNPJ: 11.650.093/0001-95]]></text>
+			</element>
+			<element kind="textField" uuid="4ece84e9-31f8-47d4-bab5-bad62aefe274" x="100" y="54" width="100" height="16" pattern="HH:mm">
+				<expression><![CDATA[new java.util.Date()]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+</jasperReport>

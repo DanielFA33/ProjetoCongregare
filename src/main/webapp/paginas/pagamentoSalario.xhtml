@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"      
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Congregare</ui:define> 
+        <ui:define name="conteudo">
+            <h:form id="formPagamentos">
+
+                <p:panel header="Pagamentos Pendentes de Funcionários"  style="margin: 20px; max-width: 1100px; margin-left: 310px; margin-top: 100px">
+                    <p:dataTable value="#{pagamentoSalarioManager.funcionariosParaPagar}" var="f" emptyMessage="Nenhum pagamento pendente.">
+                        <p:column headerText="Nome">
+                            <h:outputText value="#{f.nome}" />
+                        </p:column>
+                        <p:column headerText="CPF">
+                            <h:outputText value="#{f.cpf}" />
+                        </p:column>
+                        <p:column headerText="Função">
+                            <h:outputText value="#{f.funcao}" />
+                        </p:column>
+                        <p:column headerText="Ações">
+                            <p:commandButton value="Pagar Salário" icon="pi pi-dollar"
+                                             
+                                             update=":dialogPagamento" oncomplete="PF('dlgPagamento').show()" />
+                        </p:column>
+                    </p:dataTable>
+                </p:panel>
+
+                <!-- Dialog -->
+                <p:dialog header="Pagamento de Funcionário" widgetVar="dlgPagamento" modal="true" id="dialogPagamento">
+                    <h:panelGrid columns="2" cellpadding="5">
+
+                        <h:outputLabel value="Código:" />
+                        <h:outputText value="#{pagamentoSalarioManager.selecionado.id}" />
+
+                        <h:outputLabel value="Nome:" />
+                        <h:outputText value="#{pagamentoSalarioManager.selecionado.nome}" />
+
+                        <h:outputLabel value="CPF:" />
+                        <h:outputText value="#{pagamentoSalarioManager.selecionado.cpf}" />
+
+                        <h:outputLabel value="Função:" />
+                        <h:outputText value="#{pagamentoSalarioManager.selecionado.funcao}" />
+
+                        <h:outputLabel value="Valor:" />
+                        <p:inputText value="#{pagamentoSalarioManager.valorPagamento}" />
+                    </h:panelGrid>
+
+                    <p:separator />
+
+                    <p:commandButton value="Confirmar Pagamento" action="#{pagamentoSalarioManager.pagarFuncionario}"
+                                     update=":formPagamentos" oncomplete="PF('dlgPagamento').hide()" icon="pi pi-check" />
+                </p:dialog>
+
+            </h:form>
+
+        </ui:define> 
+    </ui:composition>
+</html>

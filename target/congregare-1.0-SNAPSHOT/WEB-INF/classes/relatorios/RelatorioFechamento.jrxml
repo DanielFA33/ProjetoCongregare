@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 6.20.6  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RelatorioFechamento" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f2626b37-af21-4e65-b31b-fce060ef773f">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter (4)"/>
+	<parameter name="dataInicio" class="java.util.Date"/>
+	<parameter name="dataFim" class="java.util.Date"/>
+	<parameter name="logo" class="java.awt.Image"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT 
+    DATE(f.dataFechamento) AS data_fechamento,
+    SUM(f.totalDizimos) AS total_dizimos,
+    SUM(f.totalOfertas) AS total_ofertas,
+    SUM(f.totalMissoes) AS total_missoes,
+    SUM(f.totalSaidas) AS total_saidas,
+    SUM(f.saldoFinal) AS saldo_final,
+    STRING_AGG(f.descricao, '; ') AS descricao,
+    STRING_AGG(f.observacoes, '; ') AS observacoes
+FROM 
+    fechamento f
+WHERE 
+    f.dataFechamento BETWEEN $P{dataInicio} AND $P{dataFim}
+GROUP BY 
+    DATE(f.dataFechamento)
+ORDER BY 
+    data_fechamento]]>
+	</queryString>
+	<field name="data_fechamento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_fechamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_fechamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<field name="total_dizimos" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_dizimos"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_dizimos"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<field name="total_ofertas" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_ofertas"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_ofertas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<field name="total_missoes" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_missoes"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_missoes"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<field name="total_saidas" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_saidas"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_saidas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<field name="saldo_final" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="saldo_final"/>
+		<property name="com.jaspersoft.studio.field.label" value="saldo_final"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<field name="descricao" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.label" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<field name="observacoes" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="observacoes"/>
+		<property name="com.jaspersoft.studio.field.label" value="observacoes"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fechamento"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="122" splitType="Stretch">
+			<staticText>
+				<reportElement x="160" y="10" width="287" height="30" uuid="3e458d3c-e0b0-4a27-83fe-83c3d08974e1"/>
+				<textElement textAlignment="Center">
+					<font size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Relatório Fechamento Templo Central]]></text>
+			</staticText>
+			<image>
+				<reportElement x="40" y="-1" width="130" height="106" uuid="dff06b98-5512-4a46-ba8b-3afebbc1932d"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="195" y="71" width="205" height="24" uuid="3e8be582-6600-4b74-a2c7-66add6eb244d"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Telefone: (86) 9 8147-2683]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="190" y="45" width="205" height="15" uuid="a4544ce0-e74a-4b81-b3c3-d9d81ca18251"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Cidade: Parnaiba-pi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="195" y="56" width="205" height="15" uuid="f0d91670-b5dd-49b5-b726-13ad56eb493f"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Cep:64.218-000]]></text>
+			</staticText>
+			<textField pattern="dd/ MMMMM / yyyy">
+				<reportElement x="475" y="15" width="100" height="30" uuid="63b03cb4-7361-47a9-8223-76d596c59d73"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField pattern="HH:mm:ss">
+				<reportElement x="475" y="51" width="100" height="30" uuid="4ac87b22-dd19-406e-8f2a-03126ed0e9c4"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="28" splitType="Stretch">
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="340" y="0" width="100" height="22" uuid="b51cf9de-3d28-484e-aaf3-79723d339595"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{dataInicio}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="460" y="0" width="100" height="22" uuid="4d232d3f-2cc3-433f-bff2-3b13a5617b58"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{dataFim}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-6" y="22" width="565" height="1" uuid="b8b4ead8-74a9-4edb-b3e5-e6b361934380"/>
+			</line>
+			<staticText>
+				<reportElement x="260" y="0" width="100" height="22" uuid="ce19fad7-a1ae-4bfe-943d-c614079421b6"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Periodo:  De ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="430" y="0" width="70" height="22" uuid="a0ece0bd-caa9-47f3-8683-29c22a08e0c4"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Até: ]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="35" splitType="Stretch">
+			<rectangle>
+				<reportElement x="-6" y="4" width="563" height="26" backcolor="#8E919C" uuid="69a048d5-8ff3-4049-86a4-955eed538d2c"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="30" uuid="7c7f4b59-e3ce-4913-9228-63a08a872a0f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3338955b-c5f1-4f00-a7dd-3309466c6e27"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data/Fechamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="2" width="100" height="30" uuid="0adfb4a1-cf86-4821-831e-b9e876b07c04">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e9fc30c-e58a-42fe-be4d-0ba84e49c058"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total/Dizimos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="0" width="100" height="30" uuid="897a8768-ad47-426e-8d2e-3b6bb48c3d0d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e732e693-e300-4c35-ae8a-bcbd7272faec"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total/Ofertas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="4" width="100" height="30" uuid="e9bc6cd2-c7bb-45aa-8f72-6e2bdcd4cfcb">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="124653cc-0c28-466e-b495-0a5c866d8836"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total/Missoes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="450" y="2" width="100" height="30" uuid="4c2ffb7b-4c26-479f-a779-14f4c7bc9c64">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37a488c0-b726-4c15-bc0a-91b26f1bc9e4"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total/Saidas]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="33" splitType="Stretch">
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="-3" y="0" width="103" height="30" uuid="b0f96b03-2348-4d5a-a03a-6de63c22fca3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3338955b-c5f1-4f00-a7dd-3309466c6e27"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{data_fechamento}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,000.###;(#,000.###-)">
+				<reportElement x="110" y="0" width="110" height="30" uuid="d4eef56c-32cc-46d9-857d-48edce856b18">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e9fc30c-e58a-42fe-be4d-0ba84e49c058"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_dizimos}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,000.###;(#,000.###-)">
+				<reportElement x="230" y="3" width="100" height="30" uuid="5eea21e6-454e-4398-b018-1a2fd8eb4706">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e732e693-e300-4c35-ae8a-bcbd7272faec"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_ofertas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,000.###;(#,000.###-)">
+				<reportElement x="347" y="0" width="100" height="30" uuid="76604b1f-733b-4cee-b956-fc95080e95e4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="124653cc-0c28-466e-b495-0a5c866d8836"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_missoes}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,000.###;(#,000.###-)">
+				<reportElement x="457" y="1" width="100" height="30" uuid="a9a4afc6-d752-4139-a4de-fd7fbe4d1e32">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37a488c0-b726-4c15-bc0a-91b26f1bc9e4"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_saidas}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="137" splitType="Stretch">
+			<rectangle>
+				<reportElement x="30" y="13" width="260" height="87" uuid="37dc95b4-ea54-4a89-826f-ae8c396b62f1"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="430" y="10" width="100" height="34" uuid="408f6c66-c211-4504-9ff2-068d7632c011"/>
+			</rectangle>
+			<textField pattern="#,000.###;(#,000.###-)">
+				<reportElement x="423" y="12" width="100" height="30" uuid="b6cd9dff-54f1-4d55-be44-37b489294b9d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{saldo_final}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="30" y="20" width="260" height="78" uuid="279c3151-04e3-4294-afa2-8a107739a2f7"/>
+				<textFieldExpression><![CDATA[$F{observacoes}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-6" y="8" width="565" height="1" uuid="7c4a600f-e3ca-4721-9e38-9bd8888e37a0"/>
+			</line>
+			<staticText>
+				<reportElement x="340" y="12" width="100" height="30" uuid="d27062bf-46f0-418c-8938-5f291cd7d1e1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total geral R$:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-6" y="12" width="36" height="30" uuid="adb949fc-48ae-4cc3-9dad-b935bf51ee20"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OBS.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="300" y="70" width="40" height="30" uuid="72a3fb06-0645-4e63-85ca-362b6f54fab9"/>
+				<textElement>
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ASS:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="330" y="80" width="230" height="1" uuid="a3c2901e-0e9c-4275-a1b8-5625554c0458"/>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="74" splitType="Stretch">
+			<textField>
+				<reportElement x="179" y="26" width="100" height="30" uuid="00c9d855-afc3-4b8a-aac5-23e013929791"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Pagina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="279" y="26" width="100" height="30" uuid="b24cf503-d6ae-4475-980f-dff4416f6cd1"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" de" + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

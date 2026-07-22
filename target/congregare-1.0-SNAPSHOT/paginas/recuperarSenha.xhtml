@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Recuperar Senha</title>
+</h:head>
+<link rel="shortcut icon" type="image/x-icon" href="#{request.contextPath}/imagens/favicon_1.ico" />
+<h:body>
+
+<h:form>
+
+    <p:card style="width:400px;margin:50px auto;">
+        <h2 style="text-align:center">Recuperação de Senha</h2>
+
+        <p:messages />
+
+        <p:outputLabel value="Informe o CNPJ ou E-mail:" />
+        <p:inputText value="#{recuperarSenhaManager.valor}"
+                     required="true"
+                     style="width:100%" />
+
+        <br/><br/>
+
+        <p:commandButton value="Verificar"
+                         icon="pi pi-envelope"
+                         action="#{recuperarSenhaManager.enviarLink}"
+                         update="@form"
+                         styleClass="ui-button-success" />
+
+        <p:spacer width="15"/>
+
+        <p:commandButton value="Voltar"
+                         type="button"
+                         onclick="history.back()"
+                         styleClass="ui-button-danger" />
+
+    </p:card>
+
+</h:form>
+
+</h:body>
+</html>

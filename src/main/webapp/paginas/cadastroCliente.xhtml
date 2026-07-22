@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <f:view contentType="text/html"> <!-- Adicione f:view aqui -->
+
+        <f:metadata>
+            <f:viewParam name="assinatura" value="#{cadastroClienteManager.parametroRetornoStripe}" />
+            <f:viewParam name="checkout" value="#{cadastroClienteManager.parametroRetornoStripe}" />
+            <f:viewParam name="checkout_ref" value="#{cadastroClienteManager.checkoutRef}" />
+            <f:viewParam name="session_id" value="#{cadastroClienteManager.stripeSessionId}" />
+            <f:event type="preRenderView" listener="#{cadastroClienteManager.processarRetornoStripe}" />
+        </f:metadata>
+        <h:head>
+            <title>Cadastro do Cliente (Igreja)</title>
+
+
+            <style>
+                .card-form {
+                    width: 520px;
+                    margin: 40px auto;
+                    padding: 30px;
+                    border-radius: 15px;
+                }
+                h3 {
+                    margin-top: 25px;
+                    border-bottom: 1px solid #ccc;
+                    padding-bottom: 6px;
+                }
+            </style>
+            <link rel="shortcut icon" type="image/x-icon" href="#{request.contextPath}/imagens/favicon_1.ico" />
+        </h:head>
+
+        <h:body>
+
+            <h:form id="formCadastro">
+
+
+
+
+
+                <p:growl id="messages" showDetail="true" life="3000" />
+
+                <p:card styleClass="card-form">
+
+                    <h2 style="text-align:center;margin-bottom:25px;">
+                        Cadastro da Igreja e Usuário Administrador
+                    </h2>
+
+                    <!-- =============================== -->
+                    <!-- DADOS DA IGREJA                 -->
+                    <!-- =============================== -->
+                    <h3>Dados da Igreja</h3>
+
+                    <p:panelGrid columns="1" style="width:100%" layout="grid">
+                        <h6>Ao adicionar o nome da igreja o sistema irá verificar se a mesma ja está cadastrada, caso apareça  a mensagem "Igreja ja cadastrada", coloque o nome e codnome da igreja.
+                            <br/> Ex: Assembleia de Deus(Missão, ou outro nome), como existem varias igrejas com o mesmo nome isso pode acontecer, outro cliente pode ter cadastrado como "Assembleia de Deus apenas.</h6>
+
+                        <p:outputLabel value="Nome da Igreja" for="nomeIgreja"/>
+
+                        <p:inputText id="nomeIgreja"
+                                     value="#{cadastroClienteManager.clienteigreja.nomeIgreja}"
+                                     required="true" style="width:100%"/>
+
+                        <p:outputLabel value="CNPJ" for="cnpj"/>
+                        <p:inputMask id="cnpj"
+                                     mask="99.999.999/9999-99"
+                                     value="#{cadastroClienteManager.clienteigreja.cnpj}"
+                                     required="true" style="width:100%"/>
+
+                        <p:outputLabel value="Telefone" for="telefone"/>
+                        <p:inputMask id="telefone"
+                                     mask="(99) 99999-9999"
+                                     value="#{cadastroClienteManager.clienteigreja.telefone}"
+                                     style="width:100%"/>
+
+                    </p:panelGrid>
+
+                    <!-- =============================== -->
+                    <!-- USUÁRIO ADMINISTRADOR           -->
+                    <!-- =============================== -->
+                    <h3>Usuário Administrador</h3>
+
+                    <p:panelGrid columns="1" style="width:100%" layout="grid">
+
+                        <p:outputLabel for="username" value="Usuário:" />
+                        <p:inputText id="username"
+                                     value="#{cadastroClienteManager.usuarioAdmin.nomeusuario}"
+                                     required="true" />
+
+                        <p:outputLabel for="nome" value="Nome Completo:" />
+                        <p:inputText id="nome"
+                                     value="#{cadastroClienteManager.usuarioAdmin.nome}"
+                                     required="true" />
+
+                        <p:outputLabel for="email" value="E-mail:" />
+                        <p:inputText id="email"
+                                     value="#{cadastroClienteManager.usuarioAdmin.email}"
+                                     required="true" />
+
+                        <p:outputLabel for="senha" value="Senha:" />
+                        <p:password id="senha"
+                                    value="#{cadastroClienteManager.usuarioAdmin.senha}"
+                                    toggleMask="true"
+                                    redisplay="true"
+                                    required="true" />
+                    </p:panelGrid>
+
+                    <!-- BOTÕES -->
+                    <div style="text-align:center;margin-top:25px;">
+
+
+
+                        <p:commandButton value="Salvar"
+                                         icon="pi pi-check"
+                                         action="#{cadastroClienteManager.salvar}"
+                                         update="@form"
+                                         disabled="#{!cadastroClienteManager.assinaturaConfirmada}"
+                                         />
+
+
+                        <p:spacer width="10" />
+
+                        <p:commandButton value="💳 Realizar Assinatura"
+                                         icon="pi pi-credit-card"
+                                         action="#{cadastroClienteManager.iniciarAssinatura}"
+                                         process="@form"
+                                         update="@form"
+                                         rendered="#{!cadastroClienteManager.assinaturaConfirmada}"
+                                         styleClass="ui-button-success" />
+
+                        <p:spacer width="10" />
+
+
+                        <p:commandButton value="Voltar"
+                                         icon="pi pi-angle-left"
+                                         type="button"
+                                         onclick="window.location.href = '#{request.contextPath}/paginas/login.xhtml'"
+                                         styleClass="ui-button-danger" />
+
+                        <p:spacer width="10" />
+
+
+                       
+                    </div>
+
+                </p:card>
+
+            </h:form>
+
+        </h:body>
+    </f:view>
+</html>

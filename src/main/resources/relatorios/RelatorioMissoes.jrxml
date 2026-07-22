@@ -1,0 +1,141 @@
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 7.0.1-573496633c2b4074e32f433154b543003f7d2498  -->
+<jasperReport name="RelatorioMissoes" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4ad937c0-83ea-41b3-99a3-f87b0a983f15">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<parameter name="dataInicio" class="java.util.Date"/>
+	<parameter name="dataFim" class="java.util.Date"/>
+	<parameter name="nomeCongregacao" class="java.lang.String"/>
+	<query language="SQL"><![CDATA[SELECT 
+    m.nome AS nome_membro,
+    ms.data AS data_missao,
+    SUM(ms.valor) AS total_missao,
+    (SELECT SUM(ms2.valor) 
+        FROM missao ms2
+        WHERE ms2.data BETWEEN $P{dataInicio} AND $P{dataFim}
+    ) AS total_geral_missao
+FROM 
+    missao ms
+LEFT JOIN 
+    membro_dados m ON ms.membro_id = m.id
+WHERE 
+    ms.data BETWEEN $P{dataInicio} AND $P{dataFim}
+GROUP BY 
+    m.nome, ms.data
+ORDER BY 
+    ms.data, m.nome
+]]></query>
+	<field name="nome_membro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nome_membro"/>
+		<property name="com.jaspersoft.studio.field.label" value="nome_membro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="membro_dados"/>
+	</field>
+	<field name="data_missao" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_missao"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_missao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="missao"/>
+	</field>
+	<field name="total_missao" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="total_missao"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_missao"/>
+	</field>
+	<field name="total_geral_missao" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="total_geral_missao"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_geral_missao"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="95" splitType="Stretch">
+		<element kind="staticText" uuid="028aca53-41cf-43d7-b9ca-9de8bbdde70c" x="160" y="10" width="287" height="30" fontSize="15.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[Relatório Missões]]></text>
+		</element>
+		<element kind="image" uuid="cb3aa07f-1c48-42b8-84bc-9ca8455b9c6f" x="45" y="5" width="123" height="90">
+			<expression><![CDATA["C:/Users/atdan/Downloads/images.jpg"]]></expression>
+		</element>
+		<element kind="staticText" uuid="4bc80fa1-e845-4cf3-af8a-a462e8a23c16" x="195" y="71" width="205" height="24" fontSize="11.0" hTextAlign="Center">
+			<text><![CDATA[Telefone: (86) 9 8147-2683]]></text>
+		</element>
+		<element kind="staticText" uuid="e504667b-42f7-4ead-8676-05f4f97eacca" x="190" y="45" width="205" height="15" fontSize="11.0" hTextAlign="Center">
+			<text><![CDATA[Cidade: Parnaiba-pi]]></text>
+		</element>
+		<element kind="staticText" uuid="d4ab00a4-c7da-4c9e-a43b-c5847452b200" x="195" y="56" width="205" height="15" fontSize="11.0" hTextAlign="Center">
+			<text><![CDATA[Cep:64.218-000]]></text>
+		</element>
+		<element kind="textField" uuid="f54cd26d-6ce2-4335-82e2-c6bc6b2e786c" x="475" y="15" width="100" height="30" fontSize="12.0" pattern="dd/ MMMMM / yyyy" hTextAlign="Center" vTextAlign="Bottom">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="440b3924-c9c0-4ab4-a9ee-18a8ccfd4824" x="475" y="51" width="100" height="30" fontSize="12.0" pattern="HH:mm:ss" hTextAlign="Center" vTextAlign="Top">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<pageHeader height="44" splitType="Stretch">
+		<element kind="textField" uuid="bf15bc66-2b49-4d9c-8423-9275ca6187fa" x="150" y="14" width="120" height="24" fontSize="12.0" vTextAlign="Middle">
+			<expression><![CDATA[$P{nomeCongregacao}]]></expression>
+		</element>
+		<element kind="textField" uuid="611f817f-f916-44a3-bb77-8644b9faecf0" x="347" y="17" width="100" height="22" fontSize="12.0" pattern="dd/MM/yyyy">
+			<expression><![CDATA[$P{dataInicio}]]></expression>
+		</element>
+		<element kind="textField" uuid="86912b8b-6410-4025-b048-a155b4364ebd" x="460" y="17" width="100" height="22" fontSize="12.0" pattern="dd/MM/yyyy">
+			<expression><![CDATA[$P{dataFim}]]></expression>
+		</element>
+		<element kind="line" uuid="44ae95cd-e04d-49de-a1a6-61952f4f96ce" x="3" y="40" width="557" height="1"/>
+		<element kind="staticText" uuid="f2207c8a-78d3-4ad6-8414-365e13d51a4b" x="50" y="16" width="100" height="24" fontSize="12.0" bold="true">
+			<text><![CDATA[Congregação:]]></text>
+		</element>
+		<element kind="staticText" uuid="54da2d68-a772-4917-aed9-2a7b9b3b175c" x="270" y="17" width="100" height="22" fontSize="12.0">
+			<text><![CDATA[Periodo:  De ]]></text>
+		</element>
+		<element kind="staticText" uuid="f99561c3-d2af-445c-b313-1fcf478055dd" x="430" y="18" width="70" height="22" fontSize="12.0" hTextAlign="Left" vTextAlign="Top">
+			<text><![CDATA[Até: ]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="36" splitType="Stretch">
+		<element kind="rectangle" uuid="464eb3de-e2c8-492f-b479-3eff9b1a1e5a" x="-3" y="4" width="560" height="26" backcolor="#8E919C"/>
+		<element kind="staticText" uuid="45e1e8da-5e68-42e9-a04d-d9aa97121435" x="414" y="0" width="100" height="30" fontSize="13.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Valores]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="86d9abd3-66b7-4c80-9ef4-4bfca56c3d45"/>
+		</element>
+		<element kind="staticText" uuid="ab8d79d3-284b-4956-979a-252acac2032c" x="245" y="0" width="100" height="30" fontSize="13.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Data/Missão]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9895f222-f5b3-4bd8-a3ea-02909c2c26ae"/>
+		</element>
+		<element kind="staticText" uuid="4256cd0a-983f-44bb-a2b5-f46008495b4a" x="30" y="0" width="100" height="30" fontSize="13.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Nome]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2246c458-4707-4bb8-b441-9257b333a2ad"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="38" splitType="Stretch">
+			<element kind="textField" uuid="71ffff01-748c-49d9-8feb-af146161dc29" x="450" y="9" width="100" height="20" fontSize="12.0" pattern="#,000.###;(#,000.###-)">
+				<expression><![CDATA[$F{total_missao}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="86d9abd3-66b7-4c80-9ef4-4bfca56c3d45"/>
+			</element>
+			<element kind="textField" uuid="20b7444d-c13c-4acd-a5ea-a83f92f978a0" x="260" y="9" width="100" height="20" fontSize="12.0" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$F{data_missao}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9895f222-f5b3-4bd8-a3ea-02909c2c26ae"/>
+			</element>
+			<element kind="textField" uuid="98c0d479-b699-41eb-a5e2-24a73fc4f0eb" x="45" y="9" width="100" height="20" fontSize="12.0">
+				<expression><![CDATA[$F{nome_membro}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2246c458-4707-4bb8-b441-9257b333a2ad"/>
+			</element>
+			<element kind="line" uuid="0fa772fa-710d-4f95-bc42-ed895f168a90" x="0" y="29" width="553" height="1"/>
+		</band>
+	</detail>
+	<columnFooter height="92" splitType="Stretch">
+		<element kind="rectangle" uuid="890aeec2-b4ea-4dc0-959a-bf459f2551b1" x="419" y="7" width="115" height="30"/>
+		<element kind="textField" uuid="acd24a54-5105-4810-b4ce-89b9bdd0b729" x="419" y="7" width="114" height="30" fontSize="12.0" pattern="#,000.###;(#,000.###-)" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$F{total_geral_missao}]]></expression>
+		</element>
+		<element kind="line" uuid="0062ed87-f1c4-4ee1-99be-4fc1f02463db" x="-2" y="7" width="556" height="1"/>
+		<element kind="staticText" uuid="093afc11-3191-4e7b-8198-264934c8eed0" x="320" y="7" width="100" height="30" fontSize="13.0" bold="true">
+			<text><![CDATA[Valor Total R$:]]></text>
+		</element>
+	</columnFooter>
+	<pageFooter height="54" splitType="Stretch">
+		<element kind="textField" uuid="0e53e6d7-35db-4a2a-a7cd-6dc2bfacabc3" x="214" y="8" width="100" height="30" hTextAlign="Right">
+			<expression><![CDATA["Pagina" + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="4a78dc7a-a3e9-46cc-b430-55dedde7ae5c" x="314" y="8" width="100" height="30" evaluationTime="Report" hTextAlign="Left">
+			<expression><![CDATA[" de" + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

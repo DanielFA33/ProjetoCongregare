@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"      
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Cadastrar Dizimos</ui:define> 
+        <ui:define name="conteudo">
+            <h:form id="formDizimo">
+                <p:growl id="growl" showDetail="true" />
+
+                <p:panel header="Cadastro de Ofertas" style="max-width: 700px; margin-top: 30px; margin-left: 250px">
+                      <p:fieldset legend="Buscar Congregação">
+                        <p:panelGrid columns="3" columnClasses="label,value,action">                  
+                            <p:outputLabel for="igreja" value="Buscar Congregação:" />
+                            <p:selectOneMenu id="igreja" value="#{dashBoradManagerCongregacao
+                                                                  .congregacaoSelecionada}" converter="congregacaoConverter" required="true">
+        <f:selectItem itemLabel="Selecione" itemValue="#{null}" noSelectionOption="true" />
+        <f:selectItems value="#{dashBoradManagerCongregacao.congregacoes}" var="c"
+                       itemLabel="#{c.nome}" itemValue="#{c}" />
+    </p:selectOneMenu>
+                            <p:commandButton value="Buscar" 
+                                             action="#{dashBoradManagerCongregacao.confirmarCongregacao()}"   update="nomeMembro"  onclick="submitForm(); return false;" />
+
+                            <p:outputLabel for="nomeMembro" value="Congregação:" />
+                            <p:inputText id="nomeMembro" value="#{dashBoradManagerCongregacao.congregacao.nome}" readonly="true" />
+                        </p:panelGrid>
+                    </p:fieldset>
+                        
+
+
+                    <div class="dizimo">
+                        <div class="dizimo-item">
+                            <p:outputLabel for="valor" value="Valor da oferta:" />
+                            <p:inputNumber id="valor" value="#{dashBoradManagerCongregacao.oferta.valor}" 
+               symbol="R$ " decimalPlaces="2" 
+               decimalSeparator="." thousandSeparator="," />
+                        </div>
+
+                        <div class="dizimo-item">
+                            <p:outputLabel for="data" value="Data:" />
+                            <p:datePicker id="data" value="#{dashBoradManagerCongregacao.oferta.data}" showIcon="true"  pattern="dd/MM/yyyy"   monthNavigator="true"   yearNavigator="true"  yearRange="1940:2030"/>
+                        </div>
+                    </div>
+
+                    <div class="botoes">
+                        <p:commandButton value="Salvar" icon="pi pi-save"
+                                         action="#{dashBoradManagerCongregacao.cadastroOferta()}" update="@form"                                         
+                                         process="@form"
+                                         rendered="#{managerMembro.mostrarBotaoSalvar}"    /> 
+
+                        <p:commandButton value="Alterar Dados"
+                                         action="#{managerMembro.alterarDadosDizimo()}"
+                                         icon="pi pi-pencil"
+                                         process="@form"
+                                         update="@form"
+                                         rendered="#{managerMembro.mostrarBotaoAlterarStatus}" />
+
+                    </div>
+
+                </p:panel>
+
+                <p:dialog header="Comprovante de Dízimo"
+                          widgetVar="comprovanteDialog"
+                          modal="true"
+                          resizable="false"
+                          showEffect="fade"
+
+                          onHide="PF('comprovanteDialog').hide()"
+                          closable="true">
+
+                    <h:panelGrid columns="2" cellpadding="5">
+                        <h:outputText value="Membro:" />
+                        <h:outputText value="#{managerMembro.comprovanteDizimo.membro.nome}" />
+
+                        <h:outputText value="Valor:" />
+                        <h:outputText value="#{managerMembro.comprovanteDizimo.valor}">
+                            <f:convertNumber type="currency" currencySymbol="R$" />
+                        </h:outputText>
+
+                        <h:outputText value="Data:" />
+                        <h:outputText value="#{managerMembro.comprovanteDizimo.data}">
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </h:panelGrid>
+
+                    <p:commandButton value="Imprimir Comprovante"
+                                     icon="pi pi-print"
+                                     ajax="false"
+                                     action="#{managerMembro.imprimirComprovanteDizimo()}"
+
+                                     styleClass="ui-button-success" />
+
+                    <p:commandButton value="Abrir Comprovante"
+                                     action="#{managerMembro.abrirComprovanteEmNovaAba}"
+                                     oncomplete="window.open('#{request.contextPath}/comprovante-dizimo', '_blank');"
+                                     process="@this"
+                                     update="@none"/>
+
+                </p:dialog>
+
+            </h:form>
+        </ui:define> 
+    </ui:composition>
+</html>

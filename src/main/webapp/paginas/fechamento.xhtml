@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:ui="jakarta.faces.facelets">
+      
+    <ui:composition template="/templates/template.xhtml">
+        <ui:define name="titulo">Fechamento</ui:define>
+
+        <ui:define name="conteudo">
+            <h:form id="formFechamento">
+                <p:growl id="msgs" showDetail="true" />
+
+                <!-- Removido as margens manuais. O CSS 'card-principal' cuida do alinhamento -->
+                <p:panel header="Fechamento de Caixa" styleClass="card-principal" style="max-width: 500px; margin: 20px auto;">
+                    
+                    <div class="ui-fluid">
+                        <!-- Grid para Labels e Valores alinhados -->
+                        <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" 
+                                     columnClasses="ui-grid-col-7, ui-grid-col-5">
+                            
+                            <h:outputText value="Dízimos:" style="font-weight: bold;" />
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalDizimos}" style="text-align: right; display: block;">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
+                            </h:outputText>
+
+                            <h:outputText value="Ofertas:" style="font-weight: bold;" />
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalOfertas}" style="text-align: right; display: block;">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
+                            </h:outputText>
+
+                            <h:outputText value="Missões:" style="font-weight: bold;" />
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalMissoes}" style="text-align: right; display: block;">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
+                            </h:outputText>
+
+                            <h:outputText value="Saídas:" style="font-weight: bold;" />
+                            <h:outputText value="#{dashBoradManagerCongregacao.totalSaidas}" style="text-align: right; display: block; color: #d32f2f;">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
+                            </h:outputText>
+
+                            <p:divider style="grid-column: span 2;" />
+
+                            <h:outputText value="Saldo Final:" style="font-weight: bold; font-size: 1.1rem;" />
+                            <h:outputText value="#{dashBoradManagerCongregacao.saldoFinal}" 
+                                          style="text-align: right; display: block; font-weight: bold; font-size: 1.1rem; color: #2e7d32;">
+                                <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
+                            </h:outputText>
+                        </p:panelGrid>
+
+                        <!-- Observações -->
+                        <div style="margin-top: 15px;">
+                            <p:outputLabel value="Observações:" style="font-weight: bold; display: block; margin-bottom: 5px;" />
+                            <p:inputTextarea value="#{dashBoradManagerCongregacao.observacoes}" rows="3" />
+                        </div>
+
+                        <!-- Botões empilhados no Mobile -->
+                        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+                            <p:commandButton value="Encerrar Caixa" icon="pi pi-lock" 
+                                             action="#{dashBoradManagerCongregacao.encerrarCaixa()}" 
+                                             update="@form" styleClass="ui-button-danger w-full" />
+                            
+                            <p:commandButton value="Voltar" icon="pi pi-arrow-left" 
+                                             styleClass="ui-button-secondary ui-button-outlined w-full" 
+                                             action="/paginas/financeiro.xhtml?faces-redirect=true" 
+                                             process="@this" />
+                        </div>
+                    </div>
+                </p:panel>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

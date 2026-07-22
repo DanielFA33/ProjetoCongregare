@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+
+<title>Política de Privacidade - Congregare</title>
+
+<meta charset="UTF-8"/>
+
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+<h:outputStylesheet library="css" name="login.css"/>
+
+<style>
+
+.pagina{
+
+max-width:1000px;
+
+margin:40px auto;
+
+padding:40px;
+
+background:white;
+
+border-radius:10px;
+
+box-shadow:0 2px 12px rgba(0,0,0,.15);
+
+line-height:1.7;
+
+}
+
+h1{
+
+color:#1565C0;
+
+}
+
+h2{
+
+margin-top:35px;
+
+color:#1565C0;
+
+}
+
+.voltar{
+
+margin-top:40px;
+
+text-align:center;
+
+}
+
+</style>
+
+</h:head>
+
+<h:body>
+
+<div class="pagina">
+
+<h1>Política de Privacidade</h1>
+
+<p>
+O Congregare respeita a privacidade de seus usuários e trata os dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 - LGPD).
+</p>
+
+<h2>1. Dados Coletados</h2>
+
+<p>
+Podem ser coletados dados cadastrais dos usuários e dos membros das igrejas, como nome, telefone, e-mail, CPF, endereço, datas relevantes e demais informações necessárias para a utilização da plataforma.
+</p>
+
+<h2>2. Finalidade</h2>
+
+<p>
+
+Os dados são utilizados exclusivamente para:
+
+</p>
+
+<ul>
+
+<li>Administração da igreja;</li>
+
+<li>Controle de membros;</li>
+
+<li>Relatórios;</li>
+
+<li>Segurança da plataforma;</li>
+
+<li>Comunicação entre o Congregare e a igreja.</li>
+
+</ul>
+
+<h2>3. Compartilhamento</h2>
+
+<p>
+
+O Congregare não comercializa dados pessoais.
+
+Os dados somente poderão ser compartilhados quando houver obrigação legal ou autorização expressa do cliente.
+
+</p>
+
+<h2>4. Segurança</h2>
+
+<p>
+
+São adotadas medidas técnicas e administrativas para proteger as informações contra acessos não autorizados, perda, alteração ou divulgação indevida.
+
+</p>
+
+<h2>5. Direitos do Titular</h2>
+
+<p>
+
+Nos termos da LGPD, o titular poderá solicitar:
+
+</p>
+
+<ul>
+
+<li>Acesso aos dados;</li>
+
+<li>Correção;</li>
+
+<li>Atualização;</li>
+
+<li>Exclusão quando legalmente possível;</li>
+
+<li>Revogação do consentimento.</li>
+
+</ul>
+
+<h2>6. Retenção</h2>
+
+<p>
+
+Os dados permanecerão armazenados enquanto necessários para prestação dos serviços ou cumprimento de obrigações legais.
+
+</p>
+
+<h2>7. Contato</h2>
+
+<p>
+
+Email:
+<strong>suporte@congregare.com.br</strong>
+
+<br/>
+
+Telefone:
+<strong>(86) 99999-9999</strong>
+
+</p>
+
+<div class="voltar">
+
+<!--<h:link outcome="/paginas/login.xhtml">
+    <i class="pi pi-arrow-left"></i> Voltar ao Login
+</h:link>
+
+    
+    <h:outputLink value="/paginas/login.xhtml">
+    <i class="pi pi-arrow-left"></i> Voltar ao Login
+</h:outputLink>-->
+    
+    <h:form>
+    <h:commandLink action="/paginas/login.xhtml?faces-redirect=true">
+        <i class="pi pi-arrow-left"></i> Voltar ao Login
+    </h:commandLink>
+</h:form>
+
+
+
+</div>
+
+</div>
+
+</h:body>
+
+</html>
